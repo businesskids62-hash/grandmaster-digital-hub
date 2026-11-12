@@ -1,0 +1,29 @@
+
+> grandmaster-digital-hub@1.0.0 dev
+> concurrently -k -n api,mt5,web -c blue,yellow,magenta "npm:dev:api" "npm:dev:mt5" "npm:dev:web"
+
+[mt5] 
+[mt5] > grandmaster-digital-hub@1.0.0 dev:mt5
+[mt5] > python mt5_bridge/bridge.py
+[mt5] 
+[web] 
+[web] > grandmaster-digital-hub@1.0.0 dev:web
+[web] > wait-on -t 60000 --status-codes 200-599 http-get://127.0.0.1:8000/api/health && vite
+[web] 
+[api] 
+[api] > grandmaster-digital-hub@1.0.0 dev:api
+[api] > cross-env PORT=8000 HOST=127.0.0.1 node server/server.js
+[api] 
+[mt5] [mt5-bridge] read-only snapshot at http://127.0.0.1:8765/snapshot
+[api] Account database ready.
+[api] Grandmaster Backend Running - Cline bypass OK
+[api] Grandmaster server listening on http://127.0.0.1:8000
+[api] Configured AI providers (2): gemini:gemini-3.5-flash-lite, gemini:gemini-flash-lite-latest
+[api] Primary provider: gemini / gemini-3.5-flash-lite
+[web] 
+[web]   [32m[1mVITE[22m v6.4.4[39m  [2mready in [0m[1m6835[22m[2m[0m ms[22m
+[web] 
+[web]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[web] [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+
+D:\Grandmaster_Digital_Hub>

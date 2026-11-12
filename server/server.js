@@ -49,6 +49,7 @@ import { logEvent } from "../lib/logger.js";
 import { createDiagnosticsReport } from "../lib/diagnostics/report.js";
 import { authConfigProblem, authConfigured } from "../lib/auth/session.js";
 import { isAdmin, resolveSession } from "../lib/auth/guards.js";
+import { assertNoBrokerCredentials } from "../lib/paperTrading/policy.js";
 
 const PORT = Number(process.env.PORT) || 8000;
 const HOST = process.env.HOST || "127.0.0.1";
@@ -657,6 +658,7 @@ const isMain =
 
 if (isMain) {
   try {
+    assertNoBrokerCredentials(process.env);
     // Apply migrations (including login_events) before the port opens.
     await getDatabase(process.env).ready();
     console.log("Account database ready.");

@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grandmaster Digital Hub</title>
+<style>
+:root{--bg:#0b1626;--sf:#112038;--tx:#ece6d2;--mu:#8e9bb0;--gold:#c9a24a;--ok:#4cc38a;--bad:#e5645a;--ln:#243453;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3efe3;--sf:#fffdf6;--tx:#1b2436;--mu:#5d6779;--gold:#8a6a10;--ok:#1d7a4d;--bad:#b3392c;--ln:#d8d2bd}}
+:root[data-theme="dark"]{--bg:#0b1626}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.45 "Trebuchet MS",Verdana,sans-serif;max-width:760px;margin:0 auto;padding:14px}
+h1{font:700 21px Georgia,serif;margin:0;letter-spacing:.5px}h2{font:700 18px Georgia,serif;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--ln);border-radius:99px;padding:4px 12px;font-size:14px}
+.demo{background:var(--bad);color:#fff;text-align:center;padding:7px;font-weight:700;border-radius:8px;font-size:14px;margin:10px 0}
+nav{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px;padding-bottom:4px}
+nav button{white-space:nowrap;font:inherit;padding:9px 13px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);color:var(--tx);cursor:pointer}
+nav button[aria-current=true]{background:var(--gold);color:#18130a;border-color:var(--gold);font-weight:700}
+nav button.botTab{border-color:var(--gold)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.k{color:var(--mu);font-size:13px}.v{font:700 22px Georgia,serif}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln)}.row:last-child{border:0}.row span:first-child{color:var(--mu)}
+.RUNNING,.on{color:var(--ok)}.STOPPED,.off{color:var(--bad)}.PAUSED{color:var(--gold)}
+button,input,textarea{font:inherit;color:var(--tx)}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.btns button{font-weight:700;padding:16px 0;border:2px solid var(--ln);border-radius:10px;background:var(--sf);cursor:pointer}
+#go{background:var(--ok);color:#06210f;border-color:var(--ok)}#st{background:var(--bad);color:#fff;border-color:var(--bad)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold)}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px}textarea{min-height:80px}
+.send{background:var(--gold);color:#18130a;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;margin-top:8px}
+.chat{max-height:240px;overflow-y:auto;margin-bottom:8px}.msg{padding:8px 10px;border-radius:10px;margin:4px 0;background:var(--bg);overflow-wrap:anywhere}.msg.me{background:var(--ln)}
+svg{width:100%;height:110px;display:block}.small{color:var(--mu);font-size:13px}
+.pg{display:none}.pg.show{display:block}
+
+/* Singular Board styles */
+.sb-root{max-width:300px;margin:auto}
+.sb-shell{border:1px solid var(--ln);border-radius:12px;padding:12px}
+.sb-top{border-bottom:1px solid var(--ln);padding-bottom:8px;margin-bottom:8px}
+.sb-brand{font-weight:700;color:var(--gold);margin-bottom:4px}
+.sb-demo-pill{background:var(--bad);color:#fff;padding:2px 6px;border-radius:10px;font-size:10px;margin-left:8px}
+.sb-meter-wrap{position:relative;height:84px;width:84px;margin:8px auto}
+.sb-dial-track{fill:none;stroke:var(--ln);stroke-width:14}
+.sb-dial-fill{fill:none;stroke:#3df08c;stroke-width:14;stroke-dasharray:235.52;stroke-dashoffset:235.52}
+.sb-dial-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:24px;height:24px;background:var(--bg);border-radius:50%}
+.sb-dial-value{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-weight:700;color:var(--ok)}
+.sb-verdict{margin-top:4px;font-size:12px}
+.sb-risk{margin-top:8px}
+.sb-risk-label{display:block;font-size:11px;color:var(--mu);margin-bottom:2px}
+.sb-risk-text{color:var(--ok)}
+.sb-box{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px;margin:4px 0}
+.sb-box-label{font-size:11px;color:var(--mu);margin-bottom:2px}
+.sb-box-value{font-weight:700;color:var(--ok)}
+.sb-box-sub{font-size:11px;color:var(--mu)}
+.sb-bot-avatar{font-size:24px;opacity:0.8}
+.sb-foot{margin-top;8px;padding-top:8px;border-top:1px solid var(--ln);font-size:10px;color:var(--mu);text-align:center}
+.sb-ask{width:100%;padding:8px;background:var(--gold);color:#18130a;border:none;border-radius:8px;font-weight:700;cursor:margin-top:8px}
+.sb-ask-demo{font-size:11px;color:var(--mu)}</head><body>
+<div class="top"><h1>Grandmaster Digital Hub</h1><span class="pill">Hub backend: <b id="be">Online</b></span><span class="pill" id="bridge-pill" style="display:none">MT5 DEMO: <b id="bridge-status">–</b></span></div>
+<div class="demo">DEMO ONLY – No Real Money · Simulated feed</div>
+<nav id="nav"></nav>
+
+<section class="pg" id="p-Command Center"><h2>Command Center</h2>
+<div class="grid"><div class="card"><div class="k">Bot status</div><div class="v" id="cc-st">STOPPED</div></div><div class="card"><div class="k">Demo balance</div><div class="v" id="cc-bal">–</div></div><div class="card"><div class="k">XAUUSD (sim)</div><div class="v" id="cc-px">–</div></div><div class="card"><div class="k">AI agents active</div><div class="v" id="cc-ag">0</div></div></div>
+<div class="card small">One hub, one backend. Bot Command is a single bot (XAUUSD only) living on its own tab.</div></section>
+
+<section class="pg" id="p-Health"><h2>Health</h2><div class="card">
+<div class="row"><span>Hub backend</span><b id="h-be">Online</b></div>
+<div class="row"><span>MT5 DEMO bridge</span><b id="h-bridge">–</b></div>
+<div class="row"><span>Price feed</span><b id="h-feed">SIMULATED (demo)</b></div>
+<div class="row"><span>Last heartbeat</span><b id="h-hb">–</b></div>
+<div class="row"><span>Session uptime</span><b id="h-up">0s</b></div>
+<div class="row"><span>Real-money connection</span><b class="off">None</b></div></div></section>
+
+<section class="pg" id="p-Grandmaster AI"><h2>Grandmaster AI</h2><div class="card">
+<div class="chat" id="chat" aria-live="polite"><div class="msg">Local demo AI. Try /status, /start, /pause, /stop or /help. Nothing here touches real money.</div></div>
+<input id="ci" placeholder="Type a command or question…" aria-label="Message"><button class="send" id="cs">Send</button></div></section>
+
+<section class="pg" id="p-Memory"><h2>Memory</h2><div class="card"><textarea id="mi" placeholder="Save a note…" aria-label="Note"></textarea><button class="send" id="ms">Save note</button></div><div id="ml"></div></section>
+
+<section class="pg" id="p-App Builder"><h2>App Builder</h2><div class="card"><textarea id="ai" placeholder="Describe an app idea…" aria-label="App idea"></textarea><button class="send" id="as">Add to build list</button><p class="small">Ideas are queued here. Ask Claude to build any of them.</p></div><div id="al"></div></section>
+
+<section class="pg" id="p-AI Team"><h2>AI Team</h2><div class="card" id="team"></div></section>
+
+<section class="pg" id="p-Bot Command"><h2>Waseem_Grandmaster_Singular</h2>
+<p class="small" style="margin:-6px 0 10px">Single bot · XAUUSD only</p>
+<div class="card"><div class="k">Status</div><div class="v RUNNING STOPPED" id="b-st" style="font-size:30px">STOPPED</div></div>
+<div class="btns"><button id="go">START</button><button id="pa">PAUSE</button><button id="st">STOP</button></div>
+<div class="card"><div class="k">XAUUSD session price (simulated)</div><div class="v" id="b-big" style="font-size:34px;color:var(--ok)">–</div>
+<div class="row"><span>High / Low</span><b id="b-hl">–</b></div><div class="row"><span>Candle timer</span><b id="b-ct">0:05</b></div>
+<svg id="spark" viewBox="0 0 300 130" preserveAspectRatio="none" style="height:150px;margin-top:8px" aria-label="XAUUSD simulated candles"><g id="cg"></g></svg></div>
+<!-- Singular Board Integration -->
+<div class="card" style="margin-top:12px">
+  <div class="sb-root">
+    <div class="sb-shell">
+      <header class="sb-top">
+        <div class="sb-brand">
+          <span class="sb-sigil" aria-hidden="true">G</span>
+          <div>
+            <div class="sb-title">SINGULAR BOARD</div>
+            <div class="sb-sub">BEGINNER DEMO · DEMO ONLY</div>
+          </div>
+        </div>
+        <span class="sb-demo-pill">DEMO ONLY</span>
+      </header>
+      <section class="sb-card" aria-label="Singular trade bot meter">
+        <div class="sb-meter-wrap">
+          <div class="sb-dial-track"></div>
+          <div class="sb-dial-fill"></div>
+          <div class="sb-dial-center"><span class="sb-dial-value">50</span></div>
+        </div>
+        <div class="sb-verdict">WAIT — ABHI RUK JAO</div>
+        <div class="sb-risk">
+          <span class="sb-risk-label">RISK</span>
+          <span class="sb-risk-text">LOW</span>
+          <TrafficLight level="LOW" />
+        </div>
+      </section>
+      <section class="sb-board">
+        <div class="sb-box">
+          <div class="sb-box-label">Aaj Ka Signal</div>
+          <div class="sb-box-value" style="color:var(--mu)">WAIT</div>
+          <div class="sb-box-sub">DEMO</div>
+        </div>
+        <div class="sb-box">
+          <div class="sb-box-label">Meter Strength</div>
+          <div class="sb-box-value">50</div>
+          <div class="sb-box-sub">/ 100</div>
+        </div>
+        <div class="sb-box">
+          <div class="sb-box-label">Risk Level</div>
+          <div class="sb-box-value" style="color:var(--mu)">Kam</div>
+          <div class="sb-box-sub">3</div>
+        </div>
+        <div class="sb-box sb-box-wide">
+          <span class="sb-bot-avatar" aria-hidden="true">🤖</span>
+          <div>
+            <div class="sb-bot-caption">BOT KI BAAT · DEMO</div>
+            <div class="sb-bot-text">Aaj market slow hai, ruk jao.</div>
+          </div>
+        </div>
+      </section>
+      <button type="button" class="sb-ask" onClick={()=>{setState("RUNNING");}} aria-label="Bot se poocho — naya demo signal">
+        BOT SE POOCHO
+        <span class="sb-ask-demo">DEMO · RANDOM VALUE</span>
+      </button>
+      <p class="sb-foot">
+        DEMO ONLY · koi real market data, broker ya paisa connected nahi. Ye signal sirf education ke liye simulated hai. Real trading se pehle seekho aur risk samjho.
+      </p>
+    </div>
+  </div>
+</div>
+<!-- End Singular Board Integration -->
+<div class="card"><div class="k">Singular Meter · DEMO ONLY</div><svg viewBox="0 0 200 112" style="height:130px;margin-top:8px" aria-label="Singular meter"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--ln)" stroke-width="14"/><path id="arc" d="M20 100 A80 80 0 0 1 20 100" fill="none" stroke="var(--gold)" stroke-width="14"/><line id="needle" x1="100" y1="100" x2="30" y2="100" stroke="var(--tx)" stroke-width="3"/><circle cx="100" cy="100" r="6" fill="var(--tx)"/></svg>
+<div class="row"><span>Signal (info only)</span><b id="b-sig">WAIT</b></div><div class="row"><span>Confidence</span><b id="b-conf">0</b></div></div>
+<div class="card">
+<div class="row"><span>Balance (demo)</span><b id="b-bal">–</b></div>
+<div class="row"><span>XAUUSD (simulated)</span><b id="b-px">–</b></div>
+<div class="row"><span>Open Trade</span><b id="b-ot">None</b></div></div>
+<div class="card small">Rules: max 1 open trade · lot 0.01 · SL 150 pips · TP 300 pips · no martingale · no grid.</div></section>
+
+<script>
+const BRIDGE = 'http://127.0.0.1:8000';
+const $=i=>document.getElementById(i),money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let bridgeOnline=false, bridgeData=null, simMode=true;
+
+// ---- shared state & one backend (simulated, fallback) ----
+const S={px:2650,bal:10000,state:"STOPPED",trade:null,hist:[],t0:Date.now(),candles:[],cur:null,hi:2650,lo:2650};
+function sig(){const h=S.hist.slice(-10);if(h.length<10)return{s:"WAIT",c:0};const d=h[9]-h[0],c=Math.min(100,Math.round(Math.abs(d)*20));return{s:c<50?"WAIT":(d>0?"BUY":"SELL"),c}}
+const PIP=0.10,SL=150*PIP,TP=300*PIP,OZ=1;
+const backendUp=()=>navigator.onLine!==false;
+const pl=()=>S.trade?(S.trade.side==="BUY"?S.px-S.trade.entry:S.trade.entry-S.px)*OZ:0;
+function closeTrade(){S.bal+=pl();S.trade=null}
+function setStateLocal(s){if(s==="STOPPED"&&S.trade)closeTrade();if(s==="PAUSED"&&S.state!=="RUNNING")return;S.state=s;render()}
+// Singular Board meter update
+function updateSingularMeter(label, confidence, riskLevel, riskUrdu){
+  const riskColors = {HIGH:"#ff4d5e",MEDIUM:"#f5b83d",LOW:"#3df08c"};
+  const riskTexts = {HIGH:"Zyada",MEDIUM:"Medium",LOW:"Kam"};
+  const sbVerdict = document.querySelector("#b-sig");
+  const sbConfidence = document.querySelector("#b-conf");
+  const sbRisk = document.querySelector(".sb-risk-text");
+  const sbRiskUrdu = document.querySelector(".sb-box-value:nth-child(3)");
+  const trafficLight = document.querySelectorAll(".sb-light");
+  
+  if(sbVerdict){ sbVerdict.textContent = label; sbVerdict.style.color = label==="BUY"? "var(--ok)" : label==="SELL"? "#ff4d5e" : "var(--mu)"; }
+  if(sbConfidence){ sbConfidence.textContent = confidence + " / 100"; }
+  if(sbRisk){ sbRisk.textContent = riskLevel; sbRisk.style.color = riskColors[riskLevel]; }
+  if(sbRiskUrdu){ sbRiskUrdu.textContent = riskUrdu; }
+  // Simple traffic light simulation
+  trafficLight.forEach((light,i)=>{ light.style.backgroundColor = i<2 ? "#ff4d5e" : "#f5b83d" });
+}
+// ---- bridge API ----
+async function bridgeStatus(){
+  try{
+    const r=await fetch(`${BRIDGE}/status`,{mode:'cors'});
+    if(r.ok){ bridgeData=await r.json(); bridgeOnline=true; simMode=false; return bridgeData; }
+  }catch(e){}
+  bridgeOnline=false; bridgeData=null; simMode=true; return null;
+}
+async function bridgeCmd(cmd){
+  try{
+    await fetch(`${BRIDGE}/${cmd}`,{method:'POST',mode:'cors'});
+    await bridgeStatus();
+  }catch(e){}
+}
+function setState(s){
+  if(bridgeOnline){
+    const cmd = s==="RUNNING"?"start":s==="PAUSED"?"pause":"stop";
+    bridgeCmd(cmd);
+  } else {
+    setStateLocal(s);
+  }
+}
+// ---- team ----
+const team=[{n:"Grandmaster AI",r:"Assistant",on:true},{n:"Risk Guard",r:"Checks bot rules",on:true},{n:"Analyst",r:"Reads the simulated feed",on:true},{n:"Reporter",r:"Daily demo summary",on:false}];
+function renderTeam(){$("team").innerHTML=team.map((a,i)=>`<div class="row"><span><b style="color:var(--tx)">${a.n}</b><br><small>${a.r}</small></span><button data-i="${i}" class="send" style="margin:0;background:${a.on?"var(--ok)":"var(--ln)"};color:${a.on?"#06210f":"var(--tx)"}">${a.on?"Active":"Standby"}</button></div>`).join("");
+ $("team").querySelectorAll("button").forEach(b=>b.onclick=()=>{team[b.dataset.i].on=!team[b.dataset.i].on;renderTeam();render()})}
+// ---- lists (memory / app ideas) with guarded storage ----
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let notes=store.get("gm_notes"),ideas=store.get("gm_ideas");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function lists(){$("ml").innerHTML=notes.map(n=>`<div class="card">${esc(n)}</div>`).join("")||'<p class="small">No notes yet.</p>';$("al").innerHTML=ideas.map(n=>`<div class="card">${esc(n)}</div>`).join("")||'<p class="small">No ideas yet.</p>'}
+$("ms").onclick=()=>{const v=$("mi").value.trim();if(v){notes.unshift(v);store.set("gm_notes",notes);$("mi").value="";lists()}};
+$("as").onclick=()=>{const v=$("ai").value.trim();if(v){ideas.unshift(v);store.set("gm_ideas",ideas);$("ai").value="";lists()}};
+// ---- chat (local demo AI controls the same bot) ----
+function say(t,me){const d=document.createElement("div");d.className="msg"+(me?" me":"");d.textContent=t;$("chat").appendChild(d);$("chat").scrollTop=1e9}
+function ask(){const q=$("ci").value.trim();if(!q)return;$("ci").value="";say(q,1);const c=q.toLowerCase();let r;
+ if(c==="/start"){setState("RUNNING");r="Bot started (demo)."}else if(c==="/pause"){setState("PAUSED");r="Bot paused."}else if(c==="/stop"){setState("STOPPED");r="Bot stopped."}
+ else if(c==="/status")r=`Bot ${S.state}. Balance ${money(S.bal)}. Open trade: ${S.trade?S.trade.side+" @ "+S.trade.entry.toFixed(2):"none"}.`;
+ else if(c==="/help")r="Commands: /start /pause /stop /status. The bot trades XAUUSD only, demo money.";
+ else r="I’m a local demo AI. Use /status or /help. Everything is simulated and no real money is involved.";say(r)}
+$("cs").onclick=ask;$("ci").onkeydown=e=>{if(e.key==="Enter")ask()};
+// ---- bot controls ----
+$("go").onclick=()=>setState("RUNNING");$("pa").onclick=()=>setState("PAUSED");$("st").onclick=()=>setState("STOPPED");
+// ---- simulated feed (fallback when bridge is offline) ----
+function tick(){
+  if(!simMode){
+    // bridge-driven: sync local S from bridgeData for rendering
+    if(bridgeData){
+      S.state = bridgeData.status || "STOPPED";
+      S.px = bridgeData.price || S.px;
+      S.bal = bridgeData.balance || S.bal;
+      S.hist.push(S.px); if(S.hist.length>60)S.hist.shift();
+      S.hi = Math.max(S.hi,S.px); S.lo = Math.min(S.lo,S.px);
+      if(bridgeData.open_trade){
+        S.trade = {side: bridgeData.open_trade.side, entry: bridgeData.open_trade.price};
+      } else { S.trade = null; }
+    }
+    render(); return;
+  }
+  // local simulation
+  S.px=Math.max(1000,S.px+(Math.random()-.5)*1.2);S.hist.push(S.px);
+  if(S.hist.length>60)S.hist.shift();S.hi=Math.max(S.hi,S.px);S.lo=Math.min(S.lo,S.px);
+  if(!S.cur)S.cur={o:S.px,h:S.px,l:S.px,c:S.px,n:0};
+  const k=S.cur;k.h=Math.max(k.h,S.px);k.l=Math.min(k.l,S.px);k.c=S.px;k.n++;
+  if(k.n>=5){S.candles.push(k);if(S.candles.length>40)S.candles.shift();S.cur=null}
+  if(S.trade){const d=S.trade.side==="BUY"?S.px-S.trade.entry:S.trade.entry-S.px;if(d<=-SL||d>=TP)closeTrade()}
+  const g=sig();if(S.state==="RUNNING"&&!S.trade&&g.s!=="WAIT")S.trade={side:g.s,entry:S.px};render()}
+function render(){
+  const up=backendUp();
+  const bridged = bridgeOnline && bridgeData;
+  const beText = bridged ? (bridgeData.connected ? "MT5 DEMO Online" : "MT5 DEMO Offline") : (up?"Online":"Offline");
+  ["be","h-be"].forEach(i=>{$(i).textContent=beText;$(i).style.color=(bridged&&bridgeData.connected)||(up&&!bridged)?"var(--ok)":"var(--bad)"});
+  $("bridge-pill").style.display = bridged ? "inline-block" : "none";
+  if(bridged){ $("bridge-status").textContent = bridgeData.connected ? "Connected" : "Disconnected"; $("bridge-status").className = bridgeData.connected ? "on" : "off"; }
+  $("h-hb").textContent=new Date().toLocaleTimeString();$("h-up").textContent=Math.round((Date.now()-S.t0)/1000)+"s";
+  $("h-feed").textContent = bridged ? "MT5 LIVE (demo)" : "SIMULATED (demo)";
+  const st = bridged ? (bridgeData.status||"STOPPED") : S.state;
+  ["cc-st","b-st"].forEach(i=>{$(i).textContent=st;$(i).className="v "+st;if(i==="b-st")$(i).style.fontSize="30px"});
+  $("cc-bal").textContent=$("b-bal").textContent=money(bridged?(bridgeData.balance||S.bal):S.bal);
+  $("cc-px").textContent=$("b-px").textContent=(bridged&&bridgeData.price!=null?bridgeData.price:S.px).toFixed(2);
+  $("cc-ag").textContent=team.filter(a=>a.on).length;
+  const p=pl();$("b-ot").textContent=S.trade?`${S.trade.side} 0.01 @ ${S.trade.entry.toFixed(2)} (${p>=0?"+":""}${p.toFixed(2)})`:"None";
+  const all=S.candles.concat(S.cur?[S.cur]:[]).slice(-30);
+  if(all.length){const mn=Math.min(...all.map(x=>x.l)),mx=Math.max(...all.map(x=>x.h)),r=(mx-mn)||1,Y=v=>124-((v-mn)/r)*118;
+   $("cg").innerHTML=all.map((x,i)=>{const cx=i*10+5,up=x.c>=x.o,col=up?"var(--ok)":"var(--bad)",t=Y(Math.max(x.o,x.c)),b=Y(Math.min(x.o,x.c));return`<line x1="${cx}" x2="${cx}" y1="${Y(x.h)}" y2="${Y(x.l)}" stroke="${col}"/><rect x="${cx-3}" y="${t}" width="6" height="${Math.max(1.5,b-t)}" fill="${col}"/>`}).join("")}
+  $("b-big").textContent=S.px.toFixed(3);$("b-hl").textContent=S.hi.toFixed(2)+" / "+S.lo.toFixed(2);
+  $("b-ct").textContent="0:0"+(5-(S.cur?S.cur.n:0));
+  const g=sig(),a=(180+g.c*1.8)*Math.PI/180;$("needle").setAttribute("x2",100+72*Math.cos(a));$("needle").setAttribute("y2",100+72*Math.sin(a));$("arc").setAttribute("d",`M20 100 A80 80 0 0 1 ${100+80*Math.cos(a)} ${100+80*Math.sin(a)}`);
+  $("b-sig").textContent=(bridged&&bridgeData.signal!=null?bridgeData.signal:g.s);$("b-conf").textContent=(bridged&&bridgeData.confidence!=null?bridgeData.confidence:g.c)+" / 100"}
+async function bridgePoller(){await bridgeStatus();setInterval(bridgeStatus,3000)}
+// ---- nav ----
+const pages=["Command Center","Health","Grandmaster AI","Memory","App Builder","AI Team","Bot Command"],nav=$("nav");
+function show(n){document.querySelectorAll(".pg").forEach(s=>s.classList.toggle("show",s.id==="p-"+n));[...nav.children].forEach(b=>b.setAttribute("aria-current",b.textContent===n))}
+pages.forEach(n=>{const b=document.createElement("button");b.textContent=n;if(n==="Bot Command")b.className="botTab";b.onclick=()=>show(n);nav.appendChild(b)});
+addEventListener("online",render);addEventListener("offline",render);
+renderTeam();lists();show("Command Center");S.hist.push(S.px);render();bridgePoller();setInterval(tick,1000);
+</script></body></html>

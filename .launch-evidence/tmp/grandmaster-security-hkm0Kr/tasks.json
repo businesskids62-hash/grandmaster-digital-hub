@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "49295aa0-776d-4dc6-bdec-e2ba705bebdf",
+      "request": "publish this post on instagram now public-task-leak-marker",
+      "agentId": "social_media",
+      "status": "AWAITING_APPROVAL",
+      "progress": 15,
+      "createdAt": "2026-11-09T01:50:46.249Z",
+      "updatedAt": "2026-11-09T01:50:46.249Z",
+      "attempts": 0,
+      "maxAttempts": 2,
+      "depth": 0,
+      "parentTaskId": null,
+      "idempotencyKey": "security-public-leak-1",
+      "risk": "high",
+      "permissions": [
+        "draft",
+        "external"
+      ],
+      "approval": {
+        "id": "5102c55d-e0c4-448b-86b1-16e1e639a49d",
+        "taskId": "49295aa0-776d-4dc6-bdec-e2ba705bebdf",
+        "agentId": "social_media",
+        "required": true,
+        "status": "pending",
+        "action": "external_action",
+        "risk": "high",
+        "requestedAt": "2026-11-09T01:50:46.249Z",
+        "decidedAt": null,
+        "decision": null,
+        "decidedBy": null,
+        "requestId": null,
+        "reason": "Consequential external action requires control authorization."
+      },
+      "result": null,
+      "error": null,
+      "history": [
+        {
+          "at": "2026-11-09T01:50:46.249Z",
+          "event": "created",
+          "status": "AWAITING_APPROVAL",
+          "detail": "Awaiting explicit approval."
+        }
+      ]
+    },
+    {
+      "id": "f6f11520-5ff9-4c0a-930d-8fa088986220",
+      "request": "remember: security-memory-bypass-marker-missing",
+      "agentId": "memory",
+      "status": "FAILED",
+      "progress": 65,
+      "createdAt": "2026-11-09T01:50:46.232Z",
+      "updatedAt": "2026-11-09T01:50:46.244Z",
+      "attempts": 1,
+      "maxAttempts": 2,
+      "depth": 0,
+      "parentTaskId": null,
+      "idempotencyKey": "475d5e793ea612449bad45d24eeba6a7",
+      "risk": "low",
+      "permissions": [
+        "write"
+      ],
+      "approval": null,
+      "result": null,
+      "error": {
+        "code": "MEMORY_AUTHORIZATION_REQUIRED",
+        "category": "authorization",
+        "message": "Saving a memory requires verified server authorization.",
+        "at": "2026-11-09T01:50:46.243Z"
+      },
+      "history": [
+        {
+          "at": "2026-11-09T01:50:46.232Z",
+          "event": "created",
+          "status": "QUEUED",
+          "detail": null
+        },
+        {
+          "at": "2026-11-09T01:50:46.235Z",
+          "event": "attempt",
+          "status": "QUEUED",
+          "detail": "Execution attempt started."
+        },
+        {
+          "at": "2026-11-09T01:50:46.236Z",
+          "event": "transition",
+          "status": "PLANNING",
+          "detail": "Mastermind is planning the task."
+        },
+        {
+          "at": "2026-11-09T01:50:46.240Z",
+          "event": "transition",
+          "status": "RUNNING",
+          "detail": "Memory Agent is running."
+        },
+        {
+          "at": "2026-11-09T01:50:46.241Z",
+          "event": "transition",
+          "status": "VALIDATING",
+          "detail": "Validating the executor result."
+        },
+        {
+          "at": "2026-11-09T01:50:46.243Z",
+          "event": "update",
+          "status": "VALIDATING",
+          "detail": "Saving a memory requires verified server authorization."
+        },
+        {
+          "at": "2026-11-09T01:50:46.244Z",
+          "event": "transition",
+          "status": "FAILED",
+          "detail": "Saving a memory requires verified server authorization."
+        }
+      ]
+    },
+    {
+      "id": "e76d14d3-669a-4b96-86ba-29ece37aa8e5",
+      "request": "remember: security-memory-bypass-marker-internal",
+      "agentId": "memory",
+      "status": "FAILED",
+      "progress": 65,
+      "createdAt": "2026-11-09T01:50:46.209Z",
+      "updatedAt": "2026-11-09T01:50:46.228Z",
+      "attempts": 1,
+      "maxAttempts": 2,
+      "depth": 0,
+      "parentTaskId": null,
+      "idempotencyKey": "d246c584276bfff4fb3264e26376212e",
+      "risk": "low",
+      "permissions": [
+        "write"
+      ],
+      "approval": null,
+      "result": null,
+      "error": {
+        "code": "MEMORY_AUTHORIZATION_REQUIRED",
+        "category": "authorization",
+        "message": "Saving a memory requires verified server authorization.",
+        "at": "2026-11-09T01:50:46.220Z"
+      },
+      "history": [
+        {
+          "at": "2026-11-09T01:50:46.209Z",
+          "event": "created",
+          "status": "QUEUED",
+          "detail": null
+        },
+        {
+          "at": "2026-11-09T01:50:46.212Z",
+          "event": "attempt",
+          "status": "QUEUED",
+          "detail": "Execution attempt started."
+        },
+        {
+          "at": "2026-11-09T01:50:46.213Z",
+          "event": "transition",
+          "status": "PLANNING",
+          "detail": "Mastermind is planning the task."
+        },
+        {
+          "at": "2026-11-09T01:50:46.216Z",
+          "event": "transition",
+          "status": "RUNNING",
+          "detail": "Memory Agent is running."
+        },
+        {
+          "at": "2026-11-09T01:50:46.218Z",
+          "event": "transition",
+          "status": "VALIDATING",
+          "detail": "Validating the executor result."
+        },
+        {
+          "at": "2026-11-09T01:50:46.221Z",
+          "event": "update",
+          "status": "VALIDATING",
+          "detail": "Saving a memory requires verified server authorization."
+        },
+        {
+          "at": "2026-11-09T01:50:46.228Z",
+          "event": "transition",
+          "status": "FAILED",
+          "detail": "Saving a memory requires verified server authorization."
+        }
+      ]
+    },
+    {
+      "id": "c37b5670-7482-4a40-89fa-9c76ca99c841",
+      "request": "publish this post on instagram now",
+      "agentId": "social_media",
+      "status": "FAILED",
+      "progress": 55,
+      "createdAt": "2026-11-09T01:50:46.186Z",
+      "updatedAt": "2026-11-09T01:50:46.202Z",
+      "attempts": 1,
+      "maxAttempts": 2,
+      "depth": 0,
+      "parentTaskId": null,
+      "idempotencyKey": "security-approval-1",
+      "risk": "high",
+      "permissions": [
+        "draft",
+        "external"
+      ],
+      "approval": {
+        "id": "c5c6de4f-4615-452f-b172-e7ea7a7c937f",
+        "taskId": "c37b5670-7482-4a40-89fa-9c76ca99c841",
+        "agentId": "social_media",
+        "required": true,
+        "status": "approved",
+        "action": "external_action",
+        "risk": "high",
+        "requestedAt": "2026-11-09T01:50:46.185Z",
+        "decidedAt": "2026-11-09T01:50:46.191Z",
+        "decision": "approved",
+        "decidedBy": "control-token",
+        "requestId": "security-request-51",
+        "reason": "Consequential external action requires control authorization.",
+        "actor": "control-token"
+      },
+      "result": null,
+      "error": {
+        "code": "EXTERNAL_ACTION_NOT_IMPLEMENTED",
+        "category": "integration",
+        "message": "Control authorization was recorded, but external execution is not implemented. No external action was performed.",
+        "at": "2026-11-09T01:50:46.201Z"
+      },
+      "history": [
+        {
+          "at": "2026-11-09T01:50:46.186Z",
+          "event": "created",
+          "status": "AWAITING_APPROVAL",
+          "detail": "Awaiting explicit approval."
+        },
+        {
+          "at": "2026-11-09T01:50:46.191Z",
+          "event": "update",
+          "status": "AWAITING_APPROVAL",
+          "detail": "Approved by control authority."
+        },
+        {
+          "at": "2026-11-09T01:50:46.193Z",
+          "event": "transition",
+          "status": "QUEUED",
+          "detail": "Approved and queued. No external action has been performed yet."
+        },
+        {
+          "at": "2026-11-09T01:50:46.196Z",
+          "event": "attempt",
+          "status": "QUEUED",
+          "detail": "Execution attempt started."
+        },
+        {
+          "at": "2026-11-09T01:50:46.197Z",
+          "event": "transition",
+          "status": "PLANNING",
+          "detail": "Mastermind is planning the task."
+        },
+        {
+          "at": "2026-11-09T01:50:46.201Z",
+          "event": "update",
+          "status": "PLANNING",
+          "detail": "Control authorization was recorded, but external execution is not implemented. No external action was performed."
+        },
+        {
+          "at": "2026-11-09T01:50:46.202Z",
+          "event": "transition",
+          "status": "FAILED",
+          "detail": "Control authorization was recorded, but external execution is not implemented. No external action was performed."
+        }
+      ]
+    },
+    {
+      "id": "27340f1a-3cc0-46d0-b023-1d829cb78671",
+      "request": "prefers short answers",
+      "agentId": "research",
+      "status": "FAILED",
+      "progress": 65,
+      "createdAt": "2026-11-09T01:50:46.126Z",
+      "updatedAt": "2026-11-09T01:50:46.143Z",
+      "attempts": 1,
+      "maxAttempts": 2,
+      "depth": 0,
+      "parentTaskId": null,
+      "idempotencyKey": "f38fb26395cad74778e5b9a8a41e6c71",
+      "risk": "medium",
+      "permissions": [
+        "read"
+      ],
+      "approval": null,
+      "result": null,
+      "error": {
+        "code": "PROVIDER_NOT_CONFIGURED",
+        "category": "provider_not_configured",
+        "message": "GEMINI_API_KEY is not configured.",
+        "at": "2026-11-09T01:50:46.141Z"
+      },
+      "history": [
+        {
+          "at": "2026-11-09T01:50:46.126Z",
+          "event": "created",
+          "status": "QUEUED",
+          "detail": null
+        },
+        {
+          "at": "2026-11-09T01:50:46.130Z",
+          "event": "attempt",
+          "status": "QUEUED",
+          "detail": "Execution attempt started."
+        },
+        {
+          "at": "2026-11-09T01:50:46.132Z",
+          "event": "transition",
+          "status": "PLANNING",
+          "detail": "Mastermind is planning the task."
+        },
+        {
+          "at": "2026-11-09T01:50:46.135Z",
+          "event": "transition",
+          "status": "RUNNING",
+          "detail": "Research Agent is running."
+        },
+        {
+          "at": "2026-11-09T01:50:46.140Z",
+          "event": "transition",
+          "status": "VALIDATING",
+          "detail": "Validating the executor result."
+        },
+        {
+          "at": "2026-11-09T01:50:46.142Z",
+          "event": "update",
+          "status": "VALIDATING",
+          "detail": "GEMINI_API_KEY is not configured."
+        },
+        {
+          "at": "2026-11-09T01:50:46.143Z",
+          "event": "transition",
+          "status": "FAILED",
+          "detail": "GEMINI_API_KEY is not configured."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "startedAt": "2026-11-06T17:34:58.910Z",
+  "viewport": {
+    "width": 360,
+    "height": 740
+  },
+  "engine": "playwright-core + installed Microsoft Edge (headless)",
+  "checks": {
+    "kids": {
+      "url": "http://localhost:5173/kids",
+      "title": "Grandmaster Academy | Learn Trading Basics Safely",
+      "academyShell": 1,
+      "gen5Shell": 0,
+      "rootHtmlLength": 1833,
+      "bodyTextLength": 548,
+      "layout": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 344,
+        "horizontalOverflow": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "ac-skip",
+            "left": -9999,
+            "right": -9853
+          }
+        ]
+      }
+    },
+    "academyLanding": {
+      "url": "http://localhost:5173/academy",
+      "title": "Grandmaster Academy | Learn Trading Basics Safely",
+      "rootHtmlLength": 1833,
+      "layout": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 344,
+        "horizontalOverflow": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "ac-skip",
+            "left": -9999,
+            "right": -9853
+          }
+        ]
+      }
+    },
+    "language": {
+      "htmlDir": null,
+      "htmlLang": "en",
+      "rtlStylesheets": true,
+      "languageControls": [],
+      "selectCount": 0
+    },
+    "theme": {
+      "states": [
+        {
+          "dataTheme": "system",
+          "htmlDataTheme": "system",
+          "background": "rgb(245, 246, 250)",
+          "color": "rgb(17, 23, 38)",
+          "storedTheme": "system"
+        },
+        {
+          "dataTheme": "light",
+          "htmlDataTheme": "light",
+          "background": "rgb(245, 246, 250)",
+          "color": "rgb(17, 23, 38)",
+          "storedTheme": "light"
+        },
+        {
+          "dataTheme": "dark",
+          "htmlDataTheme": "dark",
+          "background": "rgb(11, 15, 23)",
+          "color": "rgb(238, 242, 249)",
+          "storedTheme": "dark"
+        }
+      ]
+    },
+    "demoSignup": {
+      "status": 201,
+      "email": "demo.student.2c5278@grandmaster.local",
+      "passwordPrinted": false,
+      "body": "{\"ok\":true,\"authenticated\":true,\"user\":{\"id\":\"9b20d5b6-8ab9-4f17-8917-8c2945adc582\",\"email\":\"demo.student.2c5278@grandmaster.local\",\"role\":\"student\",\"displayName\":\"Demo Student\"},\"expiresIn\":43200,\"re",
+      "cookieNames": [
+        "gm_session",
+        "gm_csrf"
+      ]
+    },
+    "courseCards": {
+      "url": "http://localhost:5173/academy/courses",
+      "count": 1,
+      "texts": [
+        "Trading Basics BEGINNER An educational introduction to markets, risk and order mechanics. No signals, no profit promises. 0/3 lessons 0% complete"
+      ],
+      "layout": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 344,
+        "horizontalOverflow": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "ac-skip",
+            "left": -9999,
+            "right": -9853
+          }
+        ]
+      },
+      "bodyTextSample": "Skip to content\nG\nGrandmaster Academy\nLearn trading concepts safely — at your own pace.\nCourses\n\nEvery lesson is educational. Nothing here is advice.\n\nImportant: Educational content only. Not financial advice. Trading involves risk of loss.\n\nTrading Basics\nBEGINNER\n\nAn educational introduction to markets, risk and order mechanics. No signals, no profit promises.\n\n0/3 lessons\n0% complete\nCourses\nPr"
+    },
+    "courseDetail": {
+      "url": "http://localhost:5173/academy/courses/course-trading-basics",
+      "lessonRows": 3,
+      "layout": {
+        "innerWidth": 360,
+        "docScrollWidth": 360,
+        "bodyScrollWidth": 344,
+        "horizontalOverflow": false,
+        "offenders": [
+          {
+            "tag": "a",
+            "cls": "ac-skip",
+            "left": -9999,
+            "right": -9853
+          }
+        ]
+      }
+    }
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "url": "http://localhost:5173/api/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:5173/api/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:5173/api/auth/session",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:5173/api/auth/session",
+      "status": 401
+    }
+  ],
+  "finishedAt": "2026-11-06T17:35:17.968Z"
+}

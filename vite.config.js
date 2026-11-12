@@ -42,7 +42,15 @@ export default defineConfig(({ mode }) => {
       },
       watch: {
         // SQLite writes would otherwise trigger a full page reload mid-request.
-        ignored: ["**/data/**", "**/*.db", "**/*.db-wal", "**/*.db-shm"],
+        // Test evidence (browser profiles, screenshots) holds OS-locked files
+        // that crash the watcher with EBUSY.
+        ignored: [
+          "**/data/**",
+          "**/*.db",
+          "**/*.db-wal",
+          "**/*.db-shm",
+          "**/.launch-evidence/**",
+        ],
       },
     },
   };

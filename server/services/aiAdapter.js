@@ -19,11 +19,16 @@ export function getAIConfig(env = process.env) {
   };
   const statuses = getProviderStatusList(env);
   const isConfigured = statuses.some((s) => s.configured);
+  const defaults = PROVIDER_DEFAULTS[primary.provider];
+  const baseUrl =
+    primary.provider === "ollama"
+      ? String(env?.OLLAMA_BASE_URL || defaults?.baseUrl || "http://localhost:11434")
+      : "https://generativelanguage.googleapis.com/v1beta";
 
   return {
     provider: primary.provider,
     model: primary.model,
-    baseUrl: "https://generativelanguage.googleapis.com/v1beta",
+    baseUrl,
     configured: isConfigured,
     problem: isConfigured ? "" : "API key is not configured.",
   };

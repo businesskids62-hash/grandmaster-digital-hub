@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASEEM GRANDMASTER META 5 - TRIGGER AREA ONLY</title>
+<style>
+  :root{
+    --navy:#0a192f;
+    --navy2:#112240;
+    --gold:#d4af37;
+    --gold2:#f5d76e;
+    --green:#1e7e34;
+    --red:#b02a37;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:radial-gradient(ellipse at top,#112240 0%,#0a192f 60%,#050d1a 100%);
+    color:#e6e6e6;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .card{
+    width:100%;
+    max-width:720px;
+    background:linear-gradient(180deg,#112240 0%,#0a192f 100%);
+    border:2px solid var(--gold);
+    border-radius:16px;
+    box-shadow:0 0 40px rgba(212,175,55,0.25),inset 0 0 60px rgba(0,0,0,0.3);
+    padding:28px 24px;
+  }
+  h1{
+    text-align:center;
+    color:var(--gold);
+    font-size:2rem;
+    letter-spacing:2px;
+    text-shadow:0 0 12px rgba(212,175,55,0.6);
+    border-bottom:2px solid var(--gold);
+    padding-bottom:12px;
+    margin-bottom:20px;
+  }
+  .timers{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:20px;
+  }
+  .timer-box{
+    background:#050d1a;
+    border:1px solid var(--gold);
+    border-radius:12px;
+    padding:16px;
+    text-align:center;
+  }
+  .timer-label{color:var(--gold2);font-size:0.9rem;margin-bottom:6px;}
+  .timer-val{font-size:2.2rem;font-weight:700;color:#fff;letter-spacing:2px;}
+  .timeleft{
+    text-align:center;
+    font-size:1.6rem;
+    color:var(--gold2);
+    margin:16px 0;
+    padding:12px;
+    border:1px dashed var(--gold);
+    border-radius:10px;
+    background:rgba(212,175,55,0.05);
+  }
+  .timeleft span{color:#fff;font-weight:700;}
+  .status{
+    text-align:center;
+    font-size:1.4rem;
+    font-weight:700;
+    min-height:36px;
+    margin:10px 0;
+    color:#ff6b6b;
+  }
+  .buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin:20px 0;
+  }
+  .btn{
+    padding:24px 10px;
+    font-size:1.3rem;
+    font-weight:800;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    color:#fff;
+    text-transform:uppercase;
+    transition:transform .15s,opacity .2s,box-shadow .2s;
+    box-shadow:0 6px 18px rgba(0,0,0,0.4);
+  }
+  .btn:hover:not(:disabled){transform:scale(1.03);}
+  .btn:disabled{opacity:0.45;cursor:not-allowed;}
+  .buy{background:linear-gradient(180deg,#2e9e4a,#1e7e34);}
+  .sell{background:linear-gradient(180deg,#d94152,#b02a37);}
+  .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+    padding:14px 18px;
+    background:#050d1a;
+    border:1px solid var(--gold);
+    border-radius:10px;
+    font-size:1.1rem;
+  }
+  .meta .strength{color:var(--gold2);}
+  .meta .signal{color:#5cff8d;font-weight:700;}
+  .note{text-align:center;color:#8892b0;font-size:0.85rem;margin-top:12px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>TRIGGER AREA ONLY</h1>
+
+  <div class="timers">
+    <div class="timer-box">
+      <div class="timer-label">00:05 SECONDS</div>
+      <div class="timer-val" id="t5">00:05</div>
+    </div>
+    <div class="timer-box">
+      <div class="timer-label">01:00 MINUTE</div>
+      <div class="timer-val" id="t60">01:00</div>
+    </div>
+  </div>
+
+  <div class="timeleft">TIME LEFT: <span id="timeLeft">1 MIN 00 SEC</span></div>
+
+  <div class="status" id="status"></div>
+
+  <div class="buttons">
+    <button class="btn buy" id="buyBtn">GREEN - BUY NOW<br>ABHI BUY KARO</button>
+    <button class="btn sell" id="sellBtn">RED - SELL NOW<br>ABHI SELL KARO</button>
+  </div>
+
+  <div class="meta">
+    <div class="strength">TRIGGER STRENGTH 85% PASS</div>
+    <div class="signal">SIGNAL BUY</div>
+  </div>
+
+  <div class="note">WASEEM GRANDMASTER META 5</div>
+</div>
+
+<script>
+  let sec5 = 5;
+  let sec60 = 60;
+  let ended = false;
+  const t5 = document.getElementById('t5');
+  const t60 = document.getElementById('t60');
+  const timeLeft = document.getElementById('timeLeft');
+  const status = document.getElementById('status');
+  const buyBtn = document.getElementById('buyBtn');
+  const sellBtn = document.getElementById('sellBtn');
+
+  function fmt2(n){return String(n).padStart(2,'0');}
+
+  function tick(){
+    if(ended) return;
+    // 5 sec timer countdown, reset to 5 when hits 0
+    if(sec5>0){ sec5--; }
+    if(sec5<=0){ sec5 = 5; }
+    t5.textContent = '00:'+fmt2(sec5);
+
+    // 60 sec timer countdown
+    if(sec60>0){ sec60--; }
+    const m = Math.floor(sec60/60);
+    const s = sec60%60;
+    t60.textContent = fmt2(m)+':'+fmt2(s);
+    timeLeft.textContent = m+' MIN '+fmt2(s)+' SEC';
+
+    if(sec60<=0){
+      ended = true;
+      status.textContent = 'TIME KHATAM, KUCH NA KARO';
+      buyBtn.disabled = true;
+      sellBtn.disabled = true;
+      t60.textContent = '00:00';
+      timeLeft.textContent = '0 MIN 00 SEC';
+    }
+  }
+
+  t5.textContent = '00:'+fmt2(sec5);
+  t60.textContent = '01:00';
+  timeLeft.textContent = '1 MIN 00 SEC';
+
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

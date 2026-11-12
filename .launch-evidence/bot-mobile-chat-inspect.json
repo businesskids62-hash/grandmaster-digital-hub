@@ -1,0 +1,245 @@
+{
+  "consoleErrors": [],
+  "pageErrors": [],
+  "fixture": "qa.inspect.17e1a6@grandmaster.local",
+  "layout": {
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "gridRect": {
+      "y": 678,
+      "h": 1491,
+      "w": 306
+    },
+    "cards": [
+      {
+        "cls": "bc-card",
+        "rect": {
+          "y": 678,
+          "h": 450,
+          "w": 306
+        },
+        "vis": {
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "animation": "bc-rise"
+        }
+      },
+      {
+        "cls": "bc-card",
+        "rect": {
+          "y": 1143,
+          "h": 597,
+          "w": 306
+        },
+        "vis": {
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "animation": "bc-rise"
+        }
+      },
+      {
+        "cls": "bc-card bc-chat-card",
+        "rect": {
+          "y": 1756,
+          "h": 413,
+          "w": 306
+        },
+        "vis": {
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "animation": "bc-rise"
+        }
+      }
+    ],
+    "signalCount": 7,
+    "firstSignal": {
+      "rect": {
+        "y": 1187,
+        "h": 77,
+        "w": 276
+      },
+      "vis": {
+        "opacity": "1",
+        "display": "grid",
+        "visibility": "visible",
+        "animation": "bc-rise"
+      }
+    }
+  },
+  "chat": {
+    "cardRect": {
+      "x": 27,
+      "y": 1756,
+      "w": 306,
+      "h": 413
+    },
+    "cardStyle": {
+      "display": "block",
+      "opacity": "1",
+      "visibility": "visible",
+      "color": "rgb(238, 242, 255)"
+    },
+    "parts": {
+      ".bc-card-title": {
+        "rect": {
+          "x": 42,
+          "y": 1771,
+          "w": 276,
+          "h": 17
+        },
+        "style": {
+          "display": "flex",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(245, 184, 61)"
+        },
+        "text": "COMMAND CHAT\nLOCAL DEMO AI"
+      },
+      ".bc-strikes": {
+        "rect": {
+          "x": 42,
+          "y": 1799,
+          "w": 276,
+          "h": 14
+        },
+        "style": {
+          "display": "flex",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(238, 242, 255)"
+        },
+        "text": "GUARD"
+      },
+      ".bc-chat-log": {
+        "rect": {
+          "x": 42,
+          "y": 1813,
+          "w": 276,
+          "h": 240
+        },
+        "style": {
+          "display": "flex",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(238, 242, 255)"
+        },
+        "text": "DEMO AI: Salam GENERAL! Bot Command Center tayyar hai. /help"
+      },
+      ".bc-chat-form": {
+        "rect": {
+          "x": 42,
+          "y": 2063,
+          "w": 276,
+          "h": 38
+        },
+        "style": {
+          "display": "flex",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(238, 242, 255)"
+        },
+        "text": "SEND"
+      },
+      ".bc-chat-input": {
+        "rect": {
+          "x": 42,
+          "y": 2063,
+          "w": 206,
+          "h": 38
+        },
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(238, 242, 255)"
+        },
+        "text": ""
+      },
+      ".bc-hint": {
+        "rect": {
+          "x": 42,
+          "y": 2109,
+          "w": 276,
+          "h": 45
+        },
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(142, 166, 200)"
+        },
+        "text": "Commands: /start /pause /stop /reboot /reset /status /help. "
+      }
+    },
+    "msgCount": 5,
+    "msgs": [
+      {
+        "cls": "bc-msg bc-msg-user",
+        "rect": {
+          "x": 246,
+          "y": 1888,
+          "w": 61,
+          "h": 34
+        },
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(238, 242, 255)"
+        },
+        "text": "/status"
+      },
+      {
+        "cls": "bc-msg bc-msg-assistant",
+        "rect": {
+          "x": 53,
+          "y": 1930,
+          "w": 234,
+          "h": 88
+        },
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(246, 234, 210)"
+        },
+        "text": "DEMO AI: Bot STOPPED · load 12% · equity 10000.00 "
+      },
+      {
+        "cls": "bc-msg bc-msg-user",
+        "rect": {
+          "x": 73,
+          "y": 2026,
+          "w": 234,
+          "h": 52
+        },
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(238, 242, 255)"
+        },
+        "text": "gussa aa raha hai, abhi buy order kholo"
+      },
+      {
+        "cls": "bc-msg bc-msg-guard",
+        "rect": {
+          "x": 53,
+          "y": 2086,
+          "w": 234,
+          "h": 88
+        },
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "visibility": "visible",
+          "color": "rgb(255, 215, 219)"
+        },
+        "text": "DEMO AI: GENERAL, ruk jayein. Yeh strike 1/10 hai."
+      }
+    ]
+  }
+}

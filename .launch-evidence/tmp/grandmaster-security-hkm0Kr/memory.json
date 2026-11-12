@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "0fedb5a6-6d0f-457d-b05c-70eb508b02d8",
+      "text": "public-memory-leak-marker",
+      "category": "project",
+      "tags": [],
+      "source": "user",
+      "createdAt": "2026-11-09T01:50:46.253Z",
+      "updatedAt": "2026-11-09T01:50:46.253Z"
+    },
+    {
+      "id": "b18e43e3-9a21-4341-be07-a15b72f11caa",
+      "text": "prefers short answers",
+      "category": "preference",
+      "tags": [],
+      "source": "user",
+      "createdAt": "2026-11-09T01:50:46.163Z",
+      "updatedAt": "2026-11-09T01:50:46.163Z"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "startedAt": "2026-11-08T20:47:36.478Z",
+  "checks": {
+    "login": {
+      "via": "new local QA admin fixture",
+      "ok": true,
+      "email": "qa.bot.18d5b2@grandmaster.local"
+    },
+    "qaAdminProvisioned": {
+      "ok": true,
+      "code": "ADMIN_BOOTSTRAPPED",
+      "email": "qa.bot.18d5b2@grandmaster.local"
+    },
+    "aiStatusProbe": {
+      "httpStatus": 200,
+      "code": null,
+      "verificationStatus": "stale"
+    },
+    "surface": {
+      "mounted": 1,
+      "demoPill": "DEMO ONLY",
+      "meters": 6,
+      "signals": 7,
+      "controlTools": 8
+    },
+    "start": {
+      "state": "RUNNING",
+      "tradeRows": 3
+    },
+    "pause": {
+      "state": "PAUSED"
+    },
+    "stop": {
+      "state": "STOPPED"
+    },
+    "reboot": {
+      "during": "BOOTING",
+      "after": "RUNNING"
+    },
+    "controls": {
+      "volOutput": "85",
+      "trend": "1",
+      "noGlowClass": 1
+    },
+    "resetUndo": {
+      "undoOffered": true,
+      "stateAfterUndo": "RUNNING"
+    },
+    "export": {
+      "filename": "grandmaster-bot-demo-export.json",
+      "saved": true
+    },
+    "chatStatus": {
+      "lastMsg": "DEMO AI: Bot RUNNING · load 47% · equity 9998.86 · P/L -1.14 · drawdown 0.06% · open trades 1. Sab DEMO credits hain."
+    },
+    "guard": {
+      "strikesOn": 10,
+      "lockNote": 1,
+      "startDisabled": true,
+      "lastMsg": "DEMO AI: Strike 10/10. Guard LOCK ho gaya. 30 minute cool-down. Paani piyein, break lein — phir sirf DEMO me baat hogi."
+    },
+    "mobile": {
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflow": false,
+      "bcRootWidth": 332,
+      "signalsVisible": 7,
+      "chatInputVisible": true,
+      "chatSendVisible": true,
+      "chatMsgCount": 23
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "httpErrors": [],
+  "requestFailures": [],
+  "finishedAt": "2026-11-08T20:49:18.357Z"
+}

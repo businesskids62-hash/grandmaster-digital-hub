@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-12T06:41:26.489498+00:00",
+  "demo_mode": true,
+  "connected": false,
+  "connect_reason": "MT5 account info unavailable",
+  "account": {
+    "login": 472974980,
+    "trade_mode": 0,
+    "trade_allowed": true,
+    "balance": 496.52,
+    "equity": 496.52,
+    "profit": 0.0,
+    "currency": "USD",
+    "server": "Exness-MT5Trial16",
+    "name": "Standard"
+  },
+  "mode": "single",
+  "selected_pair": "XAU/USD",
+  "auto_trading": false,
+  "auto_stop": true,
+  "profit_target": 5.0,
+  "stopped": false,
+  "stop_reason": null,
+  "emergency_stop": false,
+  "equity": 496.52,
+  "balance": 496.52,
+  "total_pl": 0,
+  "open_trades_count": 0,
+  "prices": {
+    "XAU/USD": 3974.756,
+    "BTC/USD": 73488.75,
+    "ETH/USD": 2043.63,
+    "GBP/USD": 1.32598,
+    "EUR/USD": 1.10788,
+    "USD/JPY": 159.689
+  },
+  "momentum": {
+    "XAU/USD": 0.0879,
+    "BTC/USD": 0.0397,
+    "ETH/USD": 0.2153,
+    "GBP/USD": -0.006,
+    "EUR/USD": -0.0009,
+    "USD/JPY": -0.0182,
+    "NASDAQ": 0.0
+  },
+  "strength": {
+    "XAU/USD": 17,
+    "BTC/USD": 7,
+    "ETH/USD": 43,
+    "GBP/USD": 1,
+    "EUR/USD": 0,
+    "USD/JPY": 3,
+    "NASDAQ": 0
+  },
+  "positions": [],
+  "trade_log": [],
+  "last_error": null,
+  "commands": []
+}

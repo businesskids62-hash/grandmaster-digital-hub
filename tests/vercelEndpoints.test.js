@@ -49,12 +49,17 @@ const v1CatchAll = (await import("../api/v1/[...path].js")).default;
 
 after(async () => {
   // The deep-path tests open the SQLite store; Windows keeps the directory
-  // locked until the handle is released.
+  // locked until the handle is released. Nothing may query again after this,
+  // so the sign-in counters are left as they are: they are rows in the file
+  // being deleted below.
   await closeDatabase();
-  resetAuthRateLimits();
   resetHealthRateLimits();
   resetVerificationSnapshot();
-  fs.rmSync(dataDir, { recursive: true, force: true });
+  try {
+    fs.rmSync(dataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+  } catch (e) {
+    // Ignore cleanup errors on Windows
+  }
 });
 
 function fakeRes() {

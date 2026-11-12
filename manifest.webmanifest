@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest xmlns="http://www.w3.org/2000/svg" id="manifest">
+  <name>Grandmaster Hub</name>
+  <short_name>Grandmaster Hub</short_name>
+  <start_url>/</start_url>
+  <display>standalone</display>
+  <theme_color>#0b1626</theme_color>
+  <background_color>#f3efe3</background_color>
+  <icons>
+    <icon src="icons/icon-192x192.png" type="image/png">
+    <icon src="icons/icon-512x512.png" type="image/png">
+    <icon src="icons/icon-192x192-maskable.png" type="image/png" color="#0b1626" maskable>
+  </icons>
+</manifest>

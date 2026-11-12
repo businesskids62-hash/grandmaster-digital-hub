@@ -16,6 +16,7 @@ import AgentDesks from "./pages/AgentDesks.jsx";
 import Mt5Monitor from "./pages/Mt5Monitor.jsx";
 import BrowserOperator from "./pages/BrowserOperator.jsx";
 import HealthPage from "./pages/HealthPage.jsx";
+import BotCommandCenter from "./pages/BotCommandCenter.jsx";
 import {
   buildDebugPack,
   buildDebugPackJson,
@@ -113,6 +114,7 @@ const GREETING = {
 
 const NAVIGATION = [
   { id: "overview", icon: "◈", label: "Command Center" },
+  { id: "bot", icon: "⌭", label: "Bot Command" },
   { id: "health", icon: "✚", label: "Health" },
   { id: "assistant", icon: "✦", label: "Grandmaster AI" },
   { id: "memory", icon: "◉", label: "Memory" },
@@ -3474,6 +3476,7 @@ function App() {
 
   const renderers = {
     overview: renderOverview,
+    bot: () => <BotCommandCenter />,
     health: renderHealth,
     assistant: renderAssistant,
     memory: renderMemory,

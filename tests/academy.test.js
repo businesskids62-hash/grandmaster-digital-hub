@@ -210,7 +210,7 @@ test("password hashing never stores plaintext and enforces a minimum length", ()
 });
 
 test("signup creates a student session, rejects weak input and never confirms duplicates", async () => {
-  resetAuthRateLimits();
+  await resetAuthRateLimits();
   const created = await signup("Student.One@Example.com");
   assert.equal(created.status, 201);
   assert.equal(created.body.user.role, "student");
@@ -506,15 +506,23 @@ test("Express rejects a student session on admin routes end to end", async () =>
 });
 
 test("rate limits and per-account lockout stop repeated attempts", async () => {
-  resetAuthRateLimits();
+  await resetAuthRateLimits();
   const limited = { ...process.env, AUTH_RATE_LIMIT_PER_MINUTE: "2" };
-  const start = Date.now();
-  assert.equal(checkAuthRateLimit("rate-client", limited, start).allowed, true);
-  assert.equal(checkAuthRateLimit("rate-client", limited, start + 1).allowed, true);
-  const blocked = checkAuthRateLimit("rate-client", limited, start + 2);
+  // Three seconds inside a window, so the attempts below cannot straddle the
+  // boundary the counter is aligned to.
+  const start = Math.floor(Date.now() / 60_000) * 60_000 + 3_000;
+  assert.equal((await checkAuthRateLimit("rate-client", limited, start)).allowed, true);
+  assert.equal((await checkAuthRateLimit("rate-client", limited, start + 1)).allowed, true);
+  const blocked = await checkAuthRateLimit("rate-client", limited, start + 2);
   assert.equal(blocked.allowed, false);
-  assert.equal(blocked.retryAfter, 60);
-  assert.equal(checkAuthRateLimit("rate-client", limited, start + 61_000).allowed, true);
+  // The count-down is the rest of the window, not a constant: it has to shrink as
+  // the window closes or the header tells the client to wait longer than it must.
+  assert.ok(blocked.retryAfter > 0 && blocked.retryAfter <= 60, `retryAfter ${blocked.retryAfter}`);
+  assert.equal((await checkAuthRateLimit("other-client", limited, start + 2)).allowed, true);
+  assert.equal(
+    (await checkAuthRateLimit("rate-client", limited, start + 61_000)).allowed,
+    true,
+  );
 
   assert.equal((await signup("lockout@example.com")).status, 201);
   const moment = Date.now();

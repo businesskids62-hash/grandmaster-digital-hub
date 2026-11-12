@@ -37,6 +37,11 @@ const {
 } = await import("../lib/auth/session.js");
 const { resetAuthRateLimits } = await import("../lib/auth/routes.js");
 
+// server.js's dotenv import leaks .env into this process; AI_MODEL and
+// AI_FALLBACK_MODEL outrank AI_PROVIDERS, so drop them to keep the test hermetic.
+delete process.env.AI_MODEL;
+delete process.env.AI_FALLBACK_MODEL;
+
 const TOKEN = "security-control-token-1234567890";
 const authorized = { "x-grandmaster-token": TOKEN };
 const UNKNOWN_ID = "00000000-0000-0000-0000-000000000000";
@@ -99,7 +104,11 @@ function fakeRes() {
 }
 
 after(() => {
-  fs.rmSync(dataDir, { recursive: true, force: true });
+  try {
+    fs.rmSync(dataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+  } catch (e) {
+    // Ignore cleanup errors on Windows
+  }
 });
 
 test("every consequential route rejects missing and invalid control tokens", async () => {
@@ -571,7 +580,6 @@ test("session tokens are signed, expire and reject tampering", () => {
     verifySessionToken(token, { ...process.env, GRANDMASTER_SESSION_SECRET: "" }, now),
     null,
   );
-  resetAuthRateLimits();
 });
 
 test("audit records protected operations with structure and no credentials", async () => {

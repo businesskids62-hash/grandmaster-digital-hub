@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandmaster MT5 Auto Trading Bot</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Segoe UI, Arial, sans-serif; background: #0b1018; color: #e8eaf2; margin: 0; padding: 16px; }
+h1 { font-size: 1.1rem; margin: 0 0 8px 0; color: #7dd3fc; }
+.bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.btn { border: none; border-radius: 10px; padding: 12px 22px; font-size: 1rem; font-weight: 700;
+       cursor: pointer; color: #fff; letter-spacing: 0.5px; }
+.btn:active { transform: scale(0.97); }
+.btn-emergency { background: #ff1a1a; box-shadow: 0 0 20px rgba(255,26,26,0.6); flex: 1 1 220px; min-width: 220px; }
+.btn-emergency:active { background: #cc0000; }
+.btn-auto { background: #10b981; flex: 1 1 170px; min-width: 160px; }
+.btn-auto.off { background: #ef4444; }
+.btn-stop { background: #f59e0b; flex: 1 1 170px; min-width: 160px; }
+.btn-stop.off { background: #6b7280; }
+.status-box { background: #121926; border: 1px solid #252f3e; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; font-size: 0.92rem; }
+.status-box .row { display: flex; gap: 16px; flex-wrap: wrap; }
+.status-box b { color: #7dd3fc; }
+.target-box { background: #121926; border: 1px solid #252f3e; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.target-box label { color: #a5b4c7; font-size: 0.85rem; }
+.target-box input { background: #0e141c; border: 1px solid #252f3e; color: #e8eaf2; border-radius: 8px; padding: 6px 10px; width: 90px; }
+.target-box .btn { padding: 6px 14px; font-size: 0.85rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.card { background: #121926; border: 1px solid #252f3e; border-radius: 12px; padding: 12px 14px; }
+.card .pair { font-weight: 700; color: #7dd3fc; font-size: 1rem; margin-bottom: 6px; }
+.card .price { font-size: 1.25rem; font-weight: 700; margin: 2px 0; }
+.card .mom { font-size: 0.85rem; margin: 2px 0; }
+.card .str { font-size: 0.8rem; color: #a5b4c7; }
+.mom.up { color: #10b981; } .mom.down { color: #ef4444; } .mom.zero { color: #a5b4c7; }
+.conn { display:inline-block; width:9px; height:9px; border-radius:50%; background:#ef4444; margin-right:6px; }
+.conn.on { background:#10b981; box-shadow:0 0 8px #10b981; }
+.cmd-area { background: #121926; border: 1px solid #252f3e; border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+.cmd-area input { background: #0e141c; border: 1px solid #252f3e; color: #e8eaf2; border-radius: 8px; padding: 10px 14px; width: 70%; font-size: 0.95rem; }
+.cmd-area button { background: #3b82f6; border: none; border-radius: 8px; padding: 10px 16px; color: #fff; font-weight: 700; cursor: pointer; margin-left: 8px; }
+.cmd-area button:active { background: #2563eb; }
+#resp { margin-top: 10px; font-size: 0.85rem; min-height: 1.2em; color: #a5b4c7; }
+#resp.ok { color: #10b981; } #resp.err { color: #ef4444; }
+.note { font-size: 0.8rem; color: #7a8699; margin-top: 10px; }
+</style></head><body>
+<h1>👑 Grandmaster MT5 Auto Trading Bot — Exness Global</h1>
+
+<div class="bar">
+  <button class="btn btn-emergency" onclick="emergencyStop()">🛑 EMERGENCY STOP</button>
+  <button class="btn btn-auto" id="btnAuto" onclick="toggleAuto()">AUTO TRADING: OFF</button>
+  <button class="btn btn-stop" id="btnStop" onclick="toggleStop()">AUTO STOP: ON</button>
+</div>
+
+<div class="target-box">
+  <label>Profit / Loss Target:</label>
+  <input id="targetInput" type="number" step="0.5" value="5">
+  <button class="btn" onclick="setTarget()">Set Target</button>
+  <span class="note">Default $5. Bot auto-stops when total P/L hits ± target.</span>
+</div>
+
+<div class="status-box" id="statusBox">
+  <div class="row"><span id="connText"><span class="conn"></span>MT5 NOT CONNECTED</span></div>
+  <div class="row" style="margin-top:6px"><b>Balance:</b> <span id="bal">0</span> &nbsp; <b>Equity:</b> <span id="eq">0</span> &nbsp; <b>Open P/L:</b> <span id="pl">0</span> &nbsp; <b>Open Trades:</b> <span id="opent">0</span></div>
+  <div class="row" style="margin-top:6px"><b>Mode:</b> <span id="mode">SINGLE</span> &nbsp; <b>Selected:</b> <span id="selpair">XAU/USD</span> &nbsp; <b>Stopped:</b> <span id="stopped">No</span></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="cmd-area">
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <input id="cmdInput" type="text" placeholder="Type command: /start /stop /pause /reset /status /help | only trade XAU/USD | TRADE ALL | GO REAL">
+    <button onclick="sendCmd()">Send</button>
+    <button onclick="refreshNow()" style="background:#64748b;">Refresh</button>
+  </div>
+  <div id="resp"></div>
+</div>
+<p class="note">⚠️ DEMO mode by default. Use GO REAL only after setting REAL credentials in .env. Lot=0.01 fixed | SL=$5 | TP=$5 | Real live prices only.</p>
+
+<script>
+let state = {};
+function el(id){ return document.getElementById(id); }
+async function fetchState(){
+  try{
+    const r = await fetch("/api/state"); state = await r.json(); render();
+  }catch(e){ el("connText").innerHTML = '<span class="conn"></span>MT5 NOT CONNECTED'; }
+}
+function render(){
+  const s = state || {};
+  const conn = !!s.connected;
+  const connEl = el("connText");
+  connEl.innerHTML = (conn ? '<span class="conn on"></span>MT5 CONNECTED' : '<span class="conn"></span>MT5 NOT CONNECTED');
+  el("bal").textContent = (s.balance ?? 0).toFixed(2);
+  el("eq").textContent = (s.equity ?? 0).toFixed(2);
+  el("pl").textContent = (s.total_pl ?? 0).toFixed(2);
+  el("pl").className = (s.total_pl >= 0 ? "" : "down");
+  el("opent").textContent = s.open_trades_count ?? 0;
+  el("mode").textContent = (s.mode === "all" ? "TRADE ALL" : "SINGLE (" + (s.selected_pair || "XAU/USD") + ")");
+  el("selpair").textContent = s.selected_pair || "XAU/USD";
+  el("stopped").textContent = s.stopped ? "YES" : "No";
+  el("stopped").style.color = s.stopped ? "#ef4444" : "#10b981";
+
+  const autoBtn = el("btnAuto");
+  autoBtn.textContent = "AUTO TRADING: " + (s.auto_trading ? "ON" : "OFF");
+  autoBtn.className = "btn btn-auto" + (s.auto_trading ? "" : " off");
+
+  const stopBtn = el("btnStop");
+  stopBtn.textContent = "AUTO STOP: " + (s.auto_stop ? "ON" : "OFF");
+  stopBtn.className = "btn btn-stop" + (s.auto_stop ? "" : " off");
+
+  el("targetInput").value = s.profit_target ?? 5;
+
+  const grid = el("grid"); grid.innerHTML = "";
+  const pairs = ["XAU/USD","BTC/USD","ETH/USD","GBP/USD","EUR/USD","USD/JPY","NASDAQ"];
+  for (const pair of pairs){
+    const px = (s.prices && s.prices[pair]) != null ? s.prices[pair] : null;
+    const mom = (s.momentum && s.momentum[pair]) != null ? s.momentum[pair] : 0;
+    const str = (s.strength && s.strength[pair]) != null ? s.strength[pair] : 0;
+    const card = document.createElement("div"); card.className = "card";
+    const pTxt = px != null ? px.toFixed(2) : "N/A";
+    const momCls = mom > 0 ? "up" : (mom < 0 ? "down" : "zero");
+    card.innerHTML = `<div class="pair">${pair}</div>
+      <div class="price">${pTxt}</div>
+      <div class="mom ${momCls}">Momentum: ${mom.toFixed(2)}%</div>
+      <div class="str">Strength: <b>${str}</b>/100</div>`;
+    grid.appendChild(card);
+  }
+}
+async function toggleAuto(){
+  await fetch("/api/toggle_auto", {method:"POST"});
+  fetchState();
+}
+async function toggleStop(){
+  await fetch("/api/toggle_stop", {method:"POST"});
+  fetchState();
+}
+async function setTarget(){
+  const v = el("targetInput").value;
+  await fetch("/api/set_target", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({target:v})});
+  fetchState();
+  const resp = el("resp"); resp.textContent = "Target set to $" + v; resp.className = "ok";
+}
+async function emergencyStop(){
+  if(!confirm("🛑 EMERGENCY STOP: Close ALL open trades and STOP bot?")) return;
+  const r = await fetch("/api/emergency", {method:"POST"});
+  const j = await r.json();
+  const resp = el("resp"); resp.textContent = "EMERGENCY STOP — closed " + (j.closed||0) + " trades."; resp.className = "err";
+  fetchState();
+}
+async function sendCmd(){
+  const text = el("cmdInput").value.trim();
+  if(!text) return;
+  const r = await fetch("/api/command", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({cmd:text})});
+  const j = await r.json();
+  const resp = el("resp"); resp.textContent = j.msg || "Done"; resp.className = j.ok ? "ok" : "err";
+  el("cmdInput").value = "";
+  fetchState();
+}
+el("cmdInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ sendCmd(); } });
+async function refreshNow(){ fetchState(); }
+setInterval(fetchState, 2000);
+fetchState();
+</script>
+</body></html>

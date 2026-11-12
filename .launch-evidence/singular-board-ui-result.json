@@ -1,0 +1,180 @@
+{
+  "startedAt": "2026-11-09T00:40:25.159Z",
+  "url": "http://localhost:5173/singular-board",
+  "checks": {
+    "httpStatus": {
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    "warningBarExactText": {
+      "ok": true,
+      "detail": {
+        "text": "⚠️Ye real trading advice NAHI hai. Sirf seekhne ke liye DEMO hai. Real paisa lagane se pehle seekho."
+      }
+    },
+    "defaultState50Wait": {
+      "ok": true,
+      "detail": {
+        "value": "50",
+        "signalBox": "WAIT",
+        "verdict": "WAIT — ABHI RUK JAODEMO EDUCATIONAL SIGNAL",
+        "riskText": "Kam / LOW",
+        "lit": [
+          "on-green"
+        ],
+        "stroke": "#f5b83d",
+        "botLine": "Aaj market slow hai, ruk jao.",
+        "riskBoxHeight": 19.796875,
+        "scrollWidth": 360,
+        "innerWidth": 360
+      }
+    },
+    "fourBoxes": {
+      "ok": true,
+      "detail": {
+        "labels": [
+          "Aaj Ka Signal",
+          "Meter Strength",
+          "Risk Level"
+        ],
+        "botCaption": "BOT KI BAAT · DEMO"
+      }
+    },
+    "mobileNoOverflow360": {
+      "ok": true,
+      "detail": {
+        "scrollWidth": 360,
+        "innerWidth": 360
+      }
+    },
+    "askBotChangesValue": {
+      "ok": true,
+      "detail": {
+        "before": 50,
+        "after": 37,
+        "attempts": 1
+      }
+    },
+    "askBotPersistsToStorage": {
+      "ok": true,
+      "detail": {
+        "stored": "{\"value\":37}",
+        "after": 37
+      }
+    },
+    "valueSurvivesReload": {
+      "ok": true,
+      "detail": {
+        "reloaded": 37,
+        "after": 37
+      }
+    },
+    "band15SELL": {
+      "ok": true,
+      "detail": {
+        "value": "15",
+        "signalBox": "SELL",
+        "verdict": "SELL — BECHNE KA DEMO ISHARADEMO EDUCATIONAL SIGNAL",
+        "riskText": "Medium / MEDIUM",
+        "lit": [
+          "on-yellow"
+        ],
+        "stroke": "#ff4d5e",
+        "botLine": "Pressure zyada hai, abhi khareedna avoid karo (DEMO).",
+        "riskBoxHeight": 19.796875,
+        "scrollWidth": 360,
+        "innerWidth": 360
+      }
+    },
+    "band5SELL": {
+      "ok": true,
+      "detail": {
+        "value": "5",
+        "signalBox": "SELL",
+        "verdict": "SELL — BECHNE KA DEMO ISHARADEMO EDUCATIONAL SIGNAL",
+        "riskText": "Zyada / HIGH",
+        "lit": [
+          "on-red"
+        ],
+        "stroke": "#ff4d5e",
+        "botLine": "Pressure zyada hai, abhi khareedna avoid karo (DEMO).",
+        "riskBoxHeight": 19.796875,
+        "scrollWidth": 360,
+        "innerWidth": 360
+      }
+    },
+    "band50WAIT": {
+      "ok": true,
+      "detail": {
+        "value": "50",
+        "signalBox": "WAIT",
+        "verdict": "WAIT — ABHI RUK JAODEMO EDUCATIONAL SIGNAL",
+        "riskText": "Kam / LOW",
+        "lit": [
+          "on-green"
+        ],
+        "stroke": "#f5b83d",
+        "botLine": "Aaj market slow hai, ruk jao.",
+        "riskBoxHeight": 19.796875,
+        "scrollWidth": 360,
+        "innerWidth": 360
+      }
+    },
+    "band85BUY": {
+      "ok": true,
+      "detail": {
+        "value": "85",
+        "signalBox": "BUY",
+        "verdict": "BUY — KHAREEDNE KA DEMO ISHARADEMO EDUCATIONAL SIGNAL",
+        "riskText": "Medium / MEDIUM",
+        "lit": [
+          "on-yellow"
+        ],
+        "stroke": "#3df08c",
+        "botLine": "Momentum acha hai, pehle seekho phir DEMO me try karo.",
+        "riskBoxHeight": 19.796875,
+        "scrollWidth": 360,
+        "innerWidth": 360
+      }
+    },
+    "riskBoxSingleLine360": {
+      "ok": true,
+      "detail": {
+        "riskBoxHeight": 19.796875
+      }
+    },
+    "desktopNoOverflow1440": {
+      "ok": true,
+      "detail": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      }
+    },
+    "zeroConsoleErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "zeroPageErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "zeroHttpErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "zeroRequestFailures": {
+      "ok": true,
+      "detail": []
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "httpErrors": [],
+  "requestFailures": [],
+  "wallMs": 39064,
+  "finishedAt": "2026-11-09T00:41:04.223Z",
+  "verdict": "PASS",
+  "failedChecks": []
+}

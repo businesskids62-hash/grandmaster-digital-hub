@@ -1,0 +1,150 @@
+{
+  "startedAt": "2026-11-09T01:21:01.721Z",
+  "url": "http://localhost:5173/single-dashboard",
+  "checks": {
+    "httpStatus": {
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    "warningBarExactText": {
+      "ok": true,
+      "detail": {
+        "text": "⚠️DEMO ONLY - Ye real trading / real live price NAHI hai. Sirf seekhne ke liye."
+      }
+    },
+    "topBarBrandWhatsApp": {
+      "ok": true,
+      "detail": {
+        "top": "GRANDMASTER DIGITAL HUB | SINGLE DASHBOARD - PRO MAXWhatsApp: +92 333 301952001:21:16 UTC"
+      }
+    },
+    "utcClockLive": {
+      "ok": true,
+      "detail": {
+        "clock1": "01:21:16 UTC",
+        "clock2": "01:21:17 UTC"
+      }
+    },
+    "utcClockMatchesRealDate": {
+      "ok": true,
+      "detail": {
+        "clock": "01:21:17 UTC",
+        "utc": "01:21:18"
+      }
+    },
+    "chart48Candles": {
+      "ok": true,
+      "detail": {
+        "candles": 48
+      }
+    },
+    "priceVwapDemoDisplay": {
+      "ok": true,
+      "detail": {
+        "display": "Price: 4046.226 (DEMO) | VWAP: 4031.273 (DEMO)"
+      }
+    },
+    "mobileNoOverflow360": {
+      "ok": true,
+      "detail": {
+        "sw": 360,
+        "iw": 360
+      }
+    },
+    "startMissionShowsTime": {
+      "ok": true,
+      "detail": {
+        "mission": "Mission Started - 01:21:20"
+      }
+    },
+    "agentsModal6Bots": {
+      "ok": true,
+      "detail": {
+        "agents": 6
+      }
+    },
+    "telemetryRealCpu": {
+      "ok": true,
+      "detail": {
+        "tele": "CPU2 cores (navigator.hardwareConcurrency)Memory14 MB used JS heapLatency91 ms (frame delay, Date.now diff)",
+        "cores": 2
+      }
+    },
+    "telemetryLatencyMeasured": {
+      "ok": true,
+      "detail": {
+        "tele": "CPU2 cores (navigator.hardwareConcurrency)Memory14 MB used JS heapLatency91 ms (frame delay, Date.now diff)"
+      }
+    },
+    "telemetryMemoryHonest": {
+      "ok": true,
+      "detail": {
+        "tele": "CPU2 cores (navigator.hardwareConcurrency)Memory14 MB used JS heapLatency91 ms (frame delay, Date.now diff)"
+      }
+    },
+    "buyDemoModal": {
+      "ok": true,
+      "detail": {
+        "buyMsg": "DEMO ONLY - Real trade nahi hua. Meter= 84, Price= 4046.226, Time= 01:21:21"
+      }
+    },
+    "sellDemoModal": {
+      "ok": true,
+      "detail": {
+        "sellMsg": "DEMO ONLY - Real trade nahi hua. Meter= 84, Price= 4046.226, Time= 01:21:21"
+      }
+    },
+    "timelineHasSteps": {
+      "ok": true,
+      "detail": {
+        "tl": "01:21:21 UTCDEMO SELL CLICK01:21:21 UTCDEMO BUY CLICK01:21:20 UTCMISSION STARTED"
+      }
+    },
+    "missionPersisted": {
+      "ok": true,
+      "detail": {
+        "missionActive": true,
+        "steps": 3
+      }
+    },
+    "missionSurvivesReload": {
+      "ok": true,
+      "detail": {
+        "mission": "Mission Started - 01:21:20"
+      }
+    },
+    "desktopNoOverflow1440": {
+      "ok": true,
+      "detail": {
+        "sw": 1440,
+        "iw": 1440
+      }
+    },
+    "zeroConsoleErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "zeroPageErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "zeroHttpErrors": {
+      "ok": true,
+      "detail": []
+    },
+    "zeroRequestFailures": {
+      "ok": true,
+      "detail": []
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "httpErrors": [],
+  "requestFailures": [],
+  "wallMs": 27781,
+  "finishedAt": "2026-11-09T01:21:29.502Z",
+  "verdict": "PASS",
+  "failedChecks": []
+}

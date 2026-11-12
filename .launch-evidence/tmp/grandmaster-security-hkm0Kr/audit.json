@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "2b2cdcb6-4284-450c-ad1a-0993c9154f30",
+      "at": "2026-11-09T01:50:50.472Z",
+      "requestId": "security-request-73",
+      "action": "audit.read",
+      "actor": "control-token",
+      "taskId": null,
+      "agentId": null,
+      "status": "200",
+      "outcome": "read",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "returned": 22
+      }
+    },
+    {
+      "id": "52fd9cd1-4b06-4376-b39f-41abfab8a802",
+      "at": "2026-11-09T01:50:50.470Z",
+      "requestId": "security-request-72",
+      "action": "memory.deleted",
+      "actor": "control-token",
+      "taskId": null,
+      "agentId": null,
+      "status": "200",
+      "outcome": "deleted",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "memoryId": "b5d614c2-c932-4036-8f1a-66b3e0e8ae61",
+        "deleted": true
+      }
+    },
+    {
+      "id": "acb1be96-8799-4507-8183-3e1d4c0223a7",
+      "at": "2026-11-09T01:50:50.467Z",
+      "requestId": "security-request-71",
+      "action": "memory.updated",
+      "actor": "control-token",
+      "taskId": null,
+      "agentId": null,
+      "status": "200",
+      "outcome": "updated",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "memoryId": "b5d614c2-c932-4036-8f1a-66b3e0e8ae61",
+        "fields": []
+      }
+    },
+    {
+      "id": "2e293446-26ee-461c-9341-70e5f6388cbd",
+      "at": "2026-11-09T01:50:50.464Z",
+      "requestId": "security-request-70",
+      "action": "memory.created",
+      "actor": "control-token",
+      "taskId": null,
+      "agentId": null,
+      "status": "201",
+      "outcome": "created",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "memoryId": "b5d614c2-c932-4036-8f1a-66b3e0e8ae61",
+        "category": "instruction"
+      }
+    },
+    {
+      "id": "f99613c4-1832-4f2e-8326-20ee7ae44d91",
+      "at": "2026-11-09T01:50:46.299Z",
+      "requestId": "security-request-64",
+      "action": "task.blocked",
+      "actor": "mastermind",
+      "taskId": null,
+      "agentId": "trading_monitor",
+      "status": null,
+      "outcome": "locked",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "requestId": "security-request-64",
+        "risk": "high",
+        "reason": "financial-execution"
+      }
+    },
+    {
+      "id": "edd1a13f-d90b-4aa0-a50d-bc42b4b1f190",
+      "at": "2026-11-09T01:50:46.254Z",
+      "requestId": "security-request-56",
+      "action": "memory.created",
+      "actor": "control-token",
+      "taskId": null,
+      "agentId": null,
+      "status": "201",
+      "outcome": "created",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "memoryId": "0fedb5a6-6d0f-457d-b05c-70eb508b02d8",
+        "category": "project"
+      }
+    },
+    {
+      "id": "253be630-d447-4033-9a3d-bcae08ea2b64",
+      "at": "2026-11-09T01:50:46.251Z",
+      "requestId": "security-request-55",
+      "action": "task.created",
+      "actor": "mastermind",
+      "taskId": "49295aa0-776d-4dc6-bdec-e2ba705bebdf",
+      "agentId": "social_media",
+      "status": "AWAITING_APPROVAL",
+      "outcome": "awaiting_approval",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": "pending",
+      "meta": {
+        "requestId": "security-request-55",
+        "risk": "high",
+        "approvalRequired": true
+      }
+    },
+    {
+      "id": "82b17f71-0513-4517-b806-93ca7ddcfe43",
+      "at": "2026-11-09T01:50:46.245Z",
+      "requestId": null,
+      "action": "task.failed",
+      "actor": "mastermind",
+      "taskId": "f6f11520-5ff9-4c0a-930d-8fa088986220",
+      "agentId": "memory",
+      "status": null,
+      "outcome": "failed",
+      "durationMs": null,
+      "errorCategory": "authorization",
+      "approvalStatus": null,
+      "meta": {
+        "requestId": null,
+        "errorCategory": "authorization",
+        "retryCount": 1
+      }
+    },
+    {
+      "id": "5e5bd088-0bb1-4b57-ab12-395520cd46c3",
+      "at": "2026-11-09T01:50:46.238Z",
+      "requestId": null,
+      "action": "task.planning",
+      "actor": "mastermind",
+      "taskId": "f6f11520-5ff9-4c0a-930d-8fa088986220",
+      "agentId": "memory",
+      "status": "PLANNING",
+      "outcome": "planning",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "requestId": null,
+        "attempt": 1
+      }
+    },
+    {
+      "id": "7c3cc7d5-1997-4314-a0ff-cdbaf718b16e",
+      "at": "2026-11-09T01:50:46.233Z",
+      "requestId": null,
+      "action": "task.created",
+      "actor": "mastermind",
+      "taskId": "f6f11520-5ff9-4c0a-930d-8fa088986220",
+      "agentId": "memory",
+      "status": "QUEUED",
+      "outcome": "queued",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "requestId": null,
+        "risk": "low",
+        "approvalRequired": false
+      }
+    },
+    {
+      "id": "e50f6ac3-c8c4-422a-a578-2ccb0435b937",
+      "at": "2026-11-09T01:50:46.230Z",
+      "requestId": null,
+      "action": "task.failed",
+      "actor": "mastermind",
+      "taskId": "e76d14d3-669a-4b96-86ba-29ece37aa8e5",
+      "agentId": "memory",
+      "status": null,
+      "outcome": "failed",
+      "durationMs": null,
+      "errorCategory": "authorization",
+      "approvalStatus": null,
+      "meta": {
+        "requestId": null,
+        "errorCategory": "authorization",
+        "retryCount": 1
+      }
+    },
+    {
+      "id": "35c2e7f4-eabd-4d8d-b97e-df81d35b2cd8",
+      "at": "2026-11-09T01:50:46.214Z",
+      "requestId": null,
+      "action": "task.planning",
+      "actor": "mastermind",
+      "taskId": "e76d14d3-669a-4b96-86ba-29ece37aa8e5",
+      "agentId": "memory",
+      "status": "PLANNING",
+      "outcome": "planning",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "requestId": null,
+        "attempt": 1
+      }
+    },
+    {
+      "id": "5ff483fa-3bc6-40ad-bbf1-202e1f9efb6b",
+      "at": "2026-11-09T01:50:46.210Z",
+      "requestId": null,
+      "action": "task.created",
+      "actor": "mastermind",
+      "taskId": "e76d14d3-669a-4b96-86ba-29ece37aa8e5",
+      "agentId": "memory",
+      "status": "QUEUED",
+      "outcome": "queued",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "requestId": null,
+        "risk": "low",
+        "approvalRequired": false
+      }
+    },
+    {
+      "id": "043c62f9-462a-4403-a0c5-766172a95f2c",
+      "at": "2026-11-09T01:50:46.205Z",
+      "requestId": "security-request-53",
+      "action": "task.failed",
+      "actor": "mastermind",
+      "taskId": "c37b5670-7482-4a40-89fa-9c76ca99c841",
+      "agentId": "social_media",
+      "status": null,
+      "outcome": "failed",
+      "durationMs": null,
+      "errorCategory": "integration",
+      "approvalStatus": null,
+      "meta": {
+        "requestId": "security-request-53",
+        "errorCategory": "integration",
+        "retryCount": 1
+      }
+    },
+    {
+      "id": "22f18bf2-96e2-47b2-bd06-c09e07e5fbd6",
+      "at": "2026-11-09T01:50:46.198Z",
+      "requestId": "security-request-53",
+      "action": "task.planning",
+      "actor": "mastermind",
+      "taskId": "c37b5670-7482-4a40-89fa-9c76ca99c841",
+      "agentId": "social_media",
+      "status": "PLANNING",
+      "outcome": "planning",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": "approved",
+      "meta": {
+        "requestId": "security-request-53",
+        "attempt": 1
+      }
+    },
+    {
+      "id": "871c5fff-d138-4874-abfd-560b1cdc8389",
+      "at": "2026-11-09T01:50:46.194Z",
+      "requestId": "security-request-51",
+      "action": "task.approved",
+      "actor": "mastermind",
+      "taskId": "c37b5670-7482-4a40-89fa-9c76ca99c841",
+      "agentId": "social_media",
+      "status": "QUEUED",
+      "outcome": "approved",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": "approved",
+      "meta": {
+        "actor": "control-token",
+        "requestId": "security-request-51",
+        "durationMs": null,
+        "decision": "approved",
+        "approvalId": "c5c6de4f-4615-452f-b172-e7ea7a7c937f"
+      }
+    },
+    {
+      "id": "faa39421-dc17-4c72-a5cb-5b5a74d808d9",
+      "at": "2026-11-09T01:50:46.187Z",
+      "requestId": "security-request-48",
+      "action": "task.created",
+      "actor": "mastermind",
+      "taskId": "c37b5670-7482-4a40-89fa-9c76ca99c841",
+      "agentId": "social_media",
+      "status": "AWAITING_APPROVAL",
+      "outcome": "awaiting_approval",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": "pending",
+      "meta": {
+        "requestId": "security-request-48",
+        "risk": "high",
+        "approvalRequired": true
+      }
+    },
+    {
+      "id": "9f3094df-1428-460e-89d1-9c53858bb3d5",
+      "at": "2026-11-09T01:50:46.174Z",
+      "requestId": "security-request-42",
+      "action": "integration.tested",
+      "actor": "control-token",
+      "taskId": null,
+      "agentId": null,
+      "status": "200",
+      "outcome": "not_connected",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "integrationId": "whatsapp_business",
+        "performed": false
+      }
+    },
+    {
+      "id": "7c0b2422-ad0a-4131-939d-42e20745663f",
+      "at": "2026-11-09T01:50:46.165Z",
+      "requestId": "security-request-33",
+      "action": "memory.created",
+      "actor": "control-token",
+      "taskId": null,
+      "agentId": null,
+      "status": "201",
+      "outcome": "created",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "memoryId": "b18e43e3-9a21-4341-be07-a15b72f11caa",
+        "category": "preference"
+      }
+    },
+    {
+      "id": "38b4904e-1b7a-46a7-b0d6-b9b53c80769b",
+      "at": "2026-11-09T01:50:46.144Z",
+      "requestId": "security-request-9",
+      "action": "task.failed",
+      "actor": "mastermind",
+      "taskId": "27340f1a-3cc0-46d0-b023-1d829cb78671",
+      "agentId": "research",
+      "status": null,
+      "outcome": "failed",
+      "durationMs": null,
+      "errorCategory": "provider_not_configured",
+      "approvalStatus": null,
+      "meta": {
+        "requestId": "security-request-9",
+        "errorCategory": "provider_not_configured",
+        "retryCount": 1
+      }
+    },
+    {
+      "id": "d22ab96e-5b78-4005-82bb-40e1361549b8",
+      "at": "2026-11-09T01:50:46.133Z",
+      "requestId": "security-request-9",
+      "action": "task.planning",
+      "actor": "mastermind",
+      "taskId": "27340f1a-3cc0-46d0-b023-1d829cb78671",
+      "agentId": "research",
+      "status": "PLANNING",
+      "outcome": "planning",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "requestId": "security-request-9",
+        "attempt": 1
+      }
+    },
+    {
+      "id": "c03532fe-e5c7-4273-855d-73039749589b",
+      "at": "2026-11-09T01:50:46.127Z",
+      "requestId": "security-request-9",
+      "action": "task.created",
+      "actor": "mastermind",
+      "taskId": "27340f1a-3cc0-46d0-b023-1d829cb78671",
+      "agentId": "research",
+      "status": "QUEUED",
+      "outcome": "queued",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "requestId": "security-request-9",
+        "risk": "medium",
+        "approvalRequired": false
+      }
+    },
+    {
+      "id": "b9d0d67b-cf27-42aa-9c29-928b0a9e7f36",
+      "at": "2026-11-09T01:50:46.106Z",
+      "requestId": "security-request-3",
+      "action": "audit.read",
+      "actor": "control-token",
+      "taskId": null,
+      "agentId": null,
+      "status": "200",
+      "outcome": "read",
+      "durationMs": null,
+      "errorCategory": null,
+      "approvalStatus": null,
+      "meta": {
+        "returned": 0
+      }
+    }
+  ]
+}
