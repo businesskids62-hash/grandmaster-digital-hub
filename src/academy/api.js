@@ -67,6 +67,8 @@ export function statusMessage(error, t) {
       return t("errorResetInvalid");
     case "CSRF_INVALID":
       return t("genericError");
+    case "CORS_BLOCKED":
+      return t("networkError");
     default:
       return error?.message || t("genericError");
   }

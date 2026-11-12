@@ -633,7 +633,13 @@ export function createApp() {
     }
 
     if (error?.message === "Origin not allowed by CORS.") {
-      return res.status(403).json({ error: error.message, requestId: req.requestId });
+      logEvent({
+        level: "warn",
+        event: "cors_blocked",
+        requestId: req.requestId,
+        message: "CORS origin rejected.",
+      });
+      return res.status(403).json({ error: "Request blocked by server security policy.", code: "CORS_BLOCKED", requestId: req.requestId });
     }
 
     logEvent({

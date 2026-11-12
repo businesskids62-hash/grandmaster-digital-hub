@@ -110,6 +110,9 @@ export function SignupScreen({ t, onSignUp, onNavigate }) {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
 
+  const canSubmit =
+    password.length >= 10 && confirm.length >= 10 && password === confirm;
+
   async function submit(event) {
     event.preventDefault();
     setError("");
@@ -162,7 +165,7 @@ export function SignupScreen({ t, onSignUp, onNavigate }) {
         />
         <Field id="signup-confirm" label={t("confirmPassword")} type="password" value={confirm} onChange={setConfirm} autoComplete="new-password" />
         {error && <Notice tone="danger">{error}</Notice>}
-        <button type="submit" className="ac-btn primary block" disabled={busy}>
+        <button type="submit" className="ac-btn primary block" disabled={busy || !canSubmit}>
           {busy ? t("loading") : t("signUpCta")}
         </button>
       </form>
