@@ -1,4 +1,5 @@
-export const API_BASE = String(import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+import { API_URL } from "../config.js";
+export const API_BASE = API_URL;
 
 export class ApiError extends Error {
   constructor(message, { status = 0, code = "" } = {}) {
@@ -67,8 +68,6 @@ export function statusMessage(error, t) {
       return t("errorResetInvalid");
     case "CSRF_INVALID":
       return t("genericError");
-    case "CORS_BLOCKED":
-      return t("networkError");
     default:
       return error?.message || t("genericError");
   }
