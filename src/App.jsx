@@ -1188,13 +1188,18 @@ function App() {
         setAuthError(body?.error || "UI authentication is not configured.");
         setAuthState("unconfigured");
       } else if (response.status === 401) {
-        setAuthError("Email ya password ghalat hai.");
+        setAuthError("Wrong email or password.");
+      } else if (body?.code === "CORS_BLOCKED") {
+        console.error("Login blocked by CORS policy.", { status: response.status, code: body?.code });
+        setAuthError("Unable to connect to server. Please try again.");
       } else {
-        setAuthError(body?.error || "Sign in fail ho gaya.");
+        console.error("Login failed.", { status: response.status, code: body?.code });
+        setAuthError(body?.error || "Sign in failed.");
       }
       return false;
-    } catch {
-      setAuthError("Sign in request fail ho gayi. Backend check karein.");
+    } catch (error) {
+      console.error("Login request failed.", error?.message || String(error));
+      setAuthError("Unable to connect to server. Please try again.");
       return false;
     } finally {
       setAuthBusy(false);

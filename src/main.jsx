@@ -49,7 +49,7 @@ const isSingleDashboard =
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {isSingleDashboard ? <SingleDashboard /> : isSingularBoard ? <SingularBoard /> : isAcademy ? <AcademyApp /> : <App />}
+    {isAcademy ? <AcademyApp /> : <App />}
     <Analytics />
     <SpeedInsights />
   </React.StrictMode>
