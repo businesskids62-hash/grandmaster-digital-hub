@@ -12,6 +12,7 @@ process.env.GRANDMASTER_SESSION_SECRET =
   "security-session-secret-0123456789abcdef0123456789";
 process.env.AUTH_RATE_LIMIT_PER_MINUTE = "100";
 process.env.GRANDMASTER_LOG_SILENT = "1";
+process.env.VERCEL = "1";
 process.env.GRANDMASTER_RATE_LIMIT_PER_MINUTE = "1000";
 process.env.AI_RATE_LIMIT_PER_MINUTE = "2";
 process.env.RATE_LIMIT_PER_MINUTE = "2";
@@ -474,7 +475,8 @@ test("Express app enforces auth, CORS, body limits and honest health labels end 
     const setCookie = goodLogin.headers.get("set-cookie") || "";
     assert.ok(setCookie.includes("gm_session="));
     assert.ok(setCookie.toLowerCase().includes("httponly"));
-    assert.ok(setCookie.toLowerCase().includes("samesite=strict"));
+    assert.ok(setCookie.toLowerCase().includes("samesite=none"));
+    assert.ok(setCookie.toLowerCase().includes("secure"));
 
     const session = await fetch(`${base}/api/auth/session`, {
       headers: { Cookie: cookie },

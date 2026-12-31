@@ -25,7 +25,7 @@ text still pending.
 ## Accounts and privacy
 
 - [x] Email + bcrypt password accounts; no plaintext passwords stored
-- [x] Signed HttpOnly session cookie (SameSite=Strict, Secure in production)
+- [x] Signed HttpOnly session cookie (SameSite=None in production, Strict in dev, Secure in production)
 - [x] Roles enforced server-side; students only reach academy APIs
 - [x] Forgot/reset password with single-use, 30-minute expiring token
 - [x] In-app account deletion with password confirmation

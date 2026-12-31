@@ -24,7 +24,7 @@ trading/MT5 change was made in this phase.
 
 - Email + password accounts with bcrypt hashes (`lib/auth/passwords.js`);
   minimum password length 10; plaintext is never stored or logged.
-- Signed HttpOnly session cookie (`gm_session`, SameSite=Strict, Secure in
+- Signed HttpOnly session cookie (`gm_session`, SameSite=None in production, Strict in dev, Secure in
   production). v2 tokens carry user id + `session_version`; password change,
   reset and account deletion bump the version and kill old sessions.
 - Roles `admin` and `student`. Server gates:
@@ -84,7 +84,7 @@ trading/MT5 change was made in this phase.
 - Privacy Policy, Terms of Use, Support and Delete Account info pages at
   `/privacy`, `/terms`, `/support` (text is clearly marked placeholder).
 - CSRF double-submit cookie (`gm_csrf` + `X-CSRF-Token`) on academy/account
-  mutations for v2 sessions; SameSite=Strict retained.
+  mutations for v2 sessions; SameSite=None in production, Strict in dev retained.
 - Audit log for signup, login, failed login, logout, password change/reset,
   lesson completion, quiz attempt and account deletion; only allow-listed
   detail keys, never passwords or tokens.

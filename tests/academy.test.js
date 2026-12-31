@@ -211,6 +211,7 @@ test("password hashing never stores plaintext and enforces a minimum length", ()
 
 test("signup creates a student session, rejects weak input and never confirms duplicates", async () => {
   resetAuthRateLimits();
+  process.env.VERCEL = "1";
   const created = await signup("Student.One@Example.com");
   assert.equal(created.status, 201);
   assert.equal(created.body.user.role, "student");
@@ -222,7 +223,9 @@ test("signup creates a student session, rejects weak input and never confirms du
   assert.ok(raw.some((entry) => /^gm_csrf=[0-9a-f]{64};/.test(entry)));
   const sessionCookie = raw.find((entry) => entry.startsWith(`${SESSION_COOKIE_NAME}=`));
   assert.match(sessionCookie, /HttpOnly/i);
-  assert.match(sessionCookie, /SameSite=Strict/i);
+  assert.match(sessionCookie, /SameSite=None/i);
+  assert.match(sessionCookie, /Secure/i);
+  delete process.env.VERCEL;
   assert.doesNotMatch(
     raw.find((entry) => entry.startsWith("gm_csrf=")),
     /HttpOnly/i,

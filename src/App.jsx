@@ -65,7 +65,7 @@ async function safeFetchJson(input, init = {}, timeoutMs = SAFE_FETCH_JSON_TIMEO
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(input, { ...init, signal: controller.signal });
+    const response = await fetch(input, { ...init, credentials: "include", signal: controller.signal });
     clearTimeout(timer);
     if (!response.ok) {
       const bodyText = await response.text().catch(() => "No response body");
@@ -457,6 +457,7 @@ async function apiRequest(path, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
   try {
     const response = await fetch(`${API_BASE}${path}`, {
       ...options,
+      credentials: "include",
       signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
@@ -508,6 +509,7 @@ async function probeHealth() {
     const response = await fetch(`${API_BASE}/api/health/readiness`, {
       method: "GET",
       cache: "no-store",
+      credentials: "include",
       signal: controller.signal,
     });
     const body = await response.json().catch(() => null);
@@ -1129,6 +1131,7 @@ function App() {
       try {
         const response = await fetch(`${API_BASE}/api/auth/session`, {
           cache: "no-store",
+          credentials: "include",
         });
         // Read the body before branching: an unconsumed 401 response keeps its
         // stream open, which stalls network idle on every anonymous page load.
@@ -1169,6 +1172,7 @@ function App() {
       const response = await fetch(`${API_BASE}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify(email ? { email, password } : { password }),
       });
       const body = await response.json().catch(() => null);
@@ -1205,6 +1209,7 @@ function App() {
       await fetch(`${API_BASE}/api/auth/logout`, {
         method: "POST",
         headers: csrf ? { "X-CSRF-Token": csrf } : {},
+        credentials: "include",
       });
     } catch {}
     setAuthState("required");
