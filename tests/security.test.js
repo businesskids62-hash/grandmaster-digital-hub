@@ -368,12 +368,12 @@ test("CORS allow-list rejects unlisted origins and never accepts a wildcard", as
   assert.ok(devOrigins.includes("http://127.0.0.1:5174"));
   assert.ok(devOrigins.includes("http://localhost:5173"));
   assert.equal(
-    isOriginAllowed("http://localhost:5174", { NODE_ENV: "production", CORS_ALLOWED_ORIGINS: "" }),
-    false,
+    isOriginAllowed("https://grandmaster-digital-hub.vercel.app", { NODE_ENV: "production", CORS_ALLOWED_ORIGINS: "" }),
+    true,
   );
   assert.deepEqual(
     getAllowedOrigins({ NODE_ENV: "production", CORS_ALLOWED_ORIGINS: "" }),
-    [],
+    ["https://grandmaster-digital-hub.vercel.app"],
   );
 
   // Explicit env list wins over dev defaults and entries are normalised.

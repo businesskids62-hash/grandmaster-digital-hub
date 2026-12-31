@@ -703,7 +703,7 @@ test("CORS preflight accepts exactly the production origin", () => {
     unset,
     { NODE_ENV: "production", CORS_ALLOWED_ORIGINS: "" },
   );
-  assert.equal(unset.statusCode, 403, "production without an allow-list fails closed");
+  assert.equal(unset.statusCode, 204, "production defaults to the live frontend origin");
 });
 
 test("Vercel chat preflight answers before auth when the production origin is allowed", async () => {
